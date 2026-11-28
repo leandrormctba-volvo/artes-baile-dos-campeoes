@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Banner 5 x 3 (rodapé esportivo) — Melhores do Ano AV 2026</title>
 <!-- Banner para impressão: proporção 5 x 3 (ex.: 5 m de largura por 3 m de altura).
-     Versão: título, logo Associação Volvo e estrela na mesma linha em cima;
+     Versão: Melhores do Ano nas duas pontas e logo Associação Volvo no meio, na mesma linha em cima (sem estrela);
      fundo petróleo limpo; rodapé com pedaços de bolas e elementos de esporte. -->
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
@@ -21,22 +21,9 @@
   .title .av { display: block; color: #f2b632; }
   .title .bar { display: block; width: 150px; height: 9px; margin-top: 20px; background: linear-gradient(90deg, #f2b632 0 70%, transparent 70% 78%, #3fb5bf 78%); transform: skewX(-30deg); }
   .logo { width: 490px; filter: drop-shadow(0 4px 18px rgba(0,0,0,.4)); }
-  .starbox { position: relative; width: 520px; height: 300px; display: flex; justify-content: flex-end; align-items: center; }
-  /* estrela com luz vindo de trás: halo, raios suaves girando em volta e cruz de brilho */
-  .sw { position: relative; width: 270px; height: 270px; margin-right: 10px; }
-  .sw > div:not(#star) { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
-  .sw .rays { width: 900px; height: 900px; margin: -450px 0 0 -450px; opacity: .26;
-    background: repeating-conic-gradient(from 4deg, rgba(255,214,120,.85) 0deg 2.5deg, transparent 2.5deg 11deg);
-    -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 50%); mask-image: radial-gradient(circle, #000 12%, transparent 50%); }
-  .sw .halo { width: 640px; height: 640px; margin: -320px 0 0 -320px;
-    background: radial-gradient(circle, rgba(255,240,200,.75) 0%, rgba(255,214,120,.45) 16%, rgba(242,182,50,.16) 38%, transparent 66%); }
-  .sw .flare.h { width: 760px; height: 8px; margin: -4px 0 0 -380px; mix-blend-mode: screen;
-    background: radial-gradient(ellipse, rgba(255,250,225,.95), rgba(255,214,120,.35) 35%, transparent 70%); }
-  .sw .flare.v { width: 8px; height: 420px; margin: -210px 0 0 -4px; mix-blend-mode: screen;
-    background: radial-gradient(ellipse, rgba(255,250,225,.9), rgba(255,214,120,.3) 35%, transparent 70%); }
-  #star { position: relative; width: 270px; height: 270px; transform: rotate(-8deg);
-    filter: drop-shadow(0 0 26px rgba(255,214,110,.8)) drop-shadow(0 20px 34px rgba(0,0,0,.5)); }
-  #star svg { width: 100%; height: 100%; display: block; }
+  /* título repetido do lado direito, espelhado (alinhado à direita) */
+  .title.dir { text-align: right; }
+  .title.dir .bar { margin-left: auto; background: linear-gradient(90deg, #3fb5bf 0 22%, transparent 22% 30%, #f2b632 30%); }
 
   /* rodapé: pedaços de bolas e elementos de esporte saindo da borda de baixo */
   .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 460px; z-index: 2; }
@@ -51,37 +38,13 @@
   <div class="top">
     <div class="title">Melhores<br>do ano<span class="av">AV 2026</span><span class="bar"></span></div>
     <img class="logo" src="../img/logo-associacao-volvo.png" alt="Associação Volvo">
-    <div class="starbox"><div class="sw"><div class="rays"></div><div class="halo"></div><div class="flare h"></div><div class="flare v"></div><div id="star"></div></div></div>
+    <div class="title dir">Melhores<br>do ano<span class="av">AV 2026</span><span class="bar"></span></div>
   </div>
 </div>
 <script>
   // ?z=2 aumenta a arte (para gerar a imagem em alta resolução)
   const z = parseFloat(new URLSearchParams(location.search).get('z'));
   if (z) { document.documentElement.style.zoom = z; document.documentElement.style.overflow = 'hidden'; }
-
-  // estrela dourada facetada (mesma da capa da apresentação)
-  (function () {
-    const C = 300, R = 280, r = 112, L = [-0.55, -0.83];
-    const P = (a, rad) => [C + rad * Math.cos(a * Math.PI / 180), C + rad * Math.sin(a * Math.PI / 180)];
-    const lo = [96, 56, 6], hi = [255, 246, 205];
-    const col = t => 'rgb(' + lo.map((v, i) => Math.round(v + (hi[i] - v) * t)).join(',') + ')';
-    let facets = '', outline = [];
-    for (let k = 0; k < 5; k++) {
-      const a = -90 + 72 * k, O = P(a, R), Ia = P(a - 36, r), Ib = P(a + 36, r);
-      outline.push(Ia, O);
-      for (const I of [Ia, Ib]) {
-        let nx = -(O[1] - I[1]), ny = O[0] - I[0];
-        const mx = (O[0] + I[0]) / 2 - C, my = (O[1] + I[1]) / 2 - C;
-        if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
-        const n = Math.hypot(nx, ny), t = Math.max(0, Math.min(1, .5 + .55 * ((nx / n) * L[0] + (ny / n) * L[1])));
-        facets += '<path d="M' + C + ' ' + C + 'L' + I.map(v => v.toFixed(1)) + 'L' + O.map(v => v.toFixed(1)) + 'Z" fill="' + col(t) + '"/>';
-      }
-    }
-    const pts = outline.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L');
-    document.getElementById('star').innerHTML =
-      '<svg viewBox="0 0 600 600"><defs><radialGradient id="sg" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>' +
-      facets + '<path d="M' + pts + 'Z" fill="url(#sg)"/><path d="M' + pts + 'Z" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linejoin="round" opacity=".85"/></svg>';
-  })();
 
   // rodapé esportivo só em contorno de luz (mesmo azul neon das raias da pista de atletismo)
   // coordenadas do rodapé: 2000 x 460; y = 460 é a borda de baixo do banner
