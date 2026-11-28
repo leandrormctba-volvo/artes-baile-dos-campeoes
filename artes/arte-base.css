@@ -1,0 +1,26 @@
+/* Artes "Melhores do Ano AV 2026" — 1920 × 1080 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #062a33; font-family: 'Montserrat', Arial, sans-serif; color: #fff; }
+.art { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background:
+    radial-gradient(55% 65% at 20% 30%, rgba(40,150,165,.45), transparent 65%),
+    radial-gradient(50% 60% at 85% 85%, rgba(242,182,50,.22), transparent 65%),
+    radial-gradient(40% 50% at 70% 10%, rgba(20,100,115,.55), transparent 70%),
+    linear-gradient(135deg, #1a6474 0%, #0e4351 40%, #08303b 70%, #041c24 100%); }
+/* linhas de quadra discretas */
+.court { position: absolute; left: 50%; top: 55%; width: 2100px; height: 980px; margin: -490px 0 0 -1050px; transform: rotate(-10deg);
+  border: 3px solid rgba(160,205,255,.07); }
+.court::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px solid rgba(160,205,255,.07); }
+.court::after { content: ''; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px; border-radius: 50%; border: 3px solid rgba(160,205,255,.07); }
+.streak { position: absolute; top: -200px; width: 260px; height: 1500px; transform: rotate(28deg);
+  background: linear-gradient(90deg, transparent, rgba(120,180,255,.07), transparent); }
+/* desenhos de esporte transparentes (bolas, quadra, campo, raquete) */
+.sports-bg { position: absolute; inset: 0; background: url('../img/esportes-fundo.svg') center / cover no-repeat; opacity: .13; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(2,14,18,.55)); }
+/* título no canto superior esquerdo */
+.title { position: absolute; left: 110px; top: 190px; z-index: 3; font-weight: 900; font-style: italic; text-transform: uppercase;
+  font-size: 128px; line-height: .95; letter-spacing: -.02em; text-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.title .av { display: block; color: #fff; }
+.title .bar { display: block; width: 180px; height: 10px; margin: 30px 0 0; background: linear-gradient(90deg, #f2b632 0 70%, transparent 70% 78%, #3fb5bf 78%); transform: skewX(-30deg); }
+/* logo no meio, em cima — mais forte que nos slides */
+.logo { position: absolute; left: 50%; top: 54px; transform: translateX(-50%); height: 58px; opacity: .6; z-index: 3; filter: drop-shadow(0 2px 14px rgba(0,0,0,.35)); }
