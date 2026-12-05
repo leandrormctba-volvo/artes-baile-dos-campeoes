@@ -5,19 +5,19 @@ Uso:
   python gravar.py xadrez truco  -> só as telas cujo nome contém essas palavras
   python gravar.py --foto        -> só tira fotos de teste (pasta _fotos)
 
-Qualidade: 1664x768 exatos, 60 quadros/s, H.264 de alta qualidade.
+Qualidade: 1664x768 exatos, 30 quadros/s, H.264 de alta qualidade.
 Precisa: Chrome, ffmpeg e o pacote websocket-client (pip install websocket-client).
 """
-import base64, json, os, queue, re, subprocess, sys, tempfile, threading, time, urllib.request
+import base64, shutil, json, os, queue, re, subprocess, sys, tempfile, threading, time, urllib.request
 import websocket
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
-FPS = int(os.environ.get('FPS', 60))
+FPS = int(os.environ.get('FPS', 30))
 SS = int(os.environ.get('SS', 1))   # 1 = tamanho exato do painel (2 = desenha em 2x e reduz, bem mais lento)
 W, H = 1664, 768
 WORKERS = int(os.environ.get('WORKERS', 4))
-FOTOS = os.path.join(AQUI, '_fotos'); VIDEOS = os.path.join(AQUI, 'videos')
+TEMP = tempfile.mkdtemp(prefix='portico-'); FOTOS = os.path.join(AQUI, '_fotos'); VIDEOS = os.path.join(AQUI, 'videos')
 for d in (FOTOS, VIDEOS): os.makedirs(d, exist_ok=True)
 FOTO = '--foto' in sys.argv
 PAGINA = 'file:///' + os.path.join(AQUI, 'index.html').replace('\\', '/') + '?gravar'
@@ -84,15 +84,19 @@ def trabalhador(k, fila, erros):
         while True:
             try: i, c = fila.get_nowait()
             except queue.Empty: break
+            temp = os.path.join(TEMP, f'portico-{i:02d}-{c}.mp4')
             ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-i', '-',
                                    '-vf', f'scale={W}:{H}:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '12',
                                    '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-movflags', '+faststart',
-                                   nome_video(i, c)], stdin=subprocess.PIPE)
-            ini = round(i * D * FPS)
-            for f in range(round(D * FPS)):
+                                   temp], stdin=subprocess.PIPE)
+            ini, total = round(i * D * FPS), round(D * FPS)
+            for f in range(total):
                 cmd('Runtime.evaluate', expression=f'render({(ini + f) / FPS})')
                 ff.stdin.write(base64.b64decode(cmd('Page.captureScreenshot', format='png', optimizeForSpeed=True)['data']))
-            ff.stdin.close(); ff.wait()
+                if f % (FPS * 2) == 0: print(f'{c}: {f * 100 // total}%', flush=True)
+            ff.stdin.close()
+            if ff.wait() != 0: raise RuntimeError('ffmpeg falhou em ' + c)
+            shutil.move(temp, nome_video(i, c))   # só aparece na pasta quando está completo
             print(f'pronto: portico-{i:02d}-{c}.mp4', flush=True)
         ws.close(); fechar(chrome)
     except Exception as e:
