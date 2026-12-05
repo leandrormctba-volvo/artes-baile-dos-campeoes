@@ -4,56 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pórtico LED — Melhores do Ano 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #10161a; color: #e8dcc0; font: 15px/1.4 Arial, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-header { padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-bottom: 1px solid #2a3439; }
-header h1 { font-size: 16px; color: #f2b632; margin-right: 14px; }
-button { background: #1c2a30; color: #e8dcc0; border: 1px solid #3a4a50; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
-button.on { background: #f2b632; color: #08303b; border-color: #f2b632; font-weight: bold; }
-main { flex: 1; display: grid; place-items: center; position: relative; }
-#tela { position: relative; background: #000; box-shadow: 0 0 0 2px #3a4a50, 0 20px 60px rgba(0,0,0,.6); transform-origin: center; }
-#tela iframe { position: absolute; border: 0; pointer-events: none; }
-.cota { position: absolute; color: #f2b632; font-size: 22px; white-space: nowrap; }
-.cota.m1 { right: -110px; top: 0; height: 256px; display: flex; align-items: center; border-left: 2px solid #f2b632; padding-left: 10px; }
-.cota.tam { left: 0; bottom: -40px; color: #8fa3aa; }
-footer { padding: 8px 18px; color: #8fa3aa; font-size: 13px; border-top: 1px solid #2a3439; }
-footer a { color: #f2b632; }
+/* o pórtico (U invertido): faixa de cima + duas colunas; o vão do meio fica preto */
+#portico { position: absolute; inset: 0; }
+#bgfx { background:
+    radial-gradient(34% 26% at 50% 16%, rgba(242,182,50,.16), transparent 70%),
+    radial-gradient(60% 45% at 50% 14%, rgba(26,100,116,.9), transparent 75%),
+    linear-gradient(180deg, #0e4351 0%, #08303b 40%, #052129 75%, #031419 100%); }
+#sweep { mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(100deg, transparent 44%, rgba(255,236,190,.10) 48%, rgba(255,246,220,.22) 50%, rgba(255,236,190,.10) 52%, transparent 56%) no-repeat;
+  background-size: 260% 100%; }
+#flash { opacity: 0; mix-blend-mode: screen; }
+
+/* "Associação Volvo" nas pontas do topo (em cima de cada coluna), Volvo Novum 3.1 Bold */
+.assoc { position: absolute; width: 0; height: 0; }
+.assoc .g-glow { left: calc(var(--u) * -48); top: calc(var(--u) * -48); width: calc(var(--u) * 96); height: calc(var(--u) * 96); }
+.assoc .g-flare { width: calc(var(--u) * 96); height: calc(var(--u) * 1.2); margin: calc(var(--u) * -.6) 0 0 calc(var(--u) * -48); }
+.assoc .a-txt { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.6); }
+.assoc .a1 { font-size: calc(var(--u) * 10.5); letter-spacing: .03em; }
+.assoc .a2 { font-size: calc(var(--u) * 17.5); letter-spacing: .14em; margin-right: -.14em; }
+
+/* bloco central (abertura ou modalidade) */
+#center { position: absolute; left: 50%; display: flex; flex-direction: column; align-items: center; }
+.ab, .md { display: flex; flex-direction: column; align-items: center; }
+.ab .words { display: flex; gap: calc(var(--u) * 8); }
+.ab .g-word { font-size: calc(var(--u) * 34); }
+.ab .g-rule { gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 2.5); }
+.ab .g-rule i { width: calc(var(--u) * 40); height: calc(var(--u) * .45); }
+.ab .g-rule b { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); }
+.ab .y26 { font-size: calc(var(--u) * 23); }
+.md .lab { gap: calc(var(--u) * 2.4); }
+.md .lab i { width: calc(var(--u) * 26); height: calc(var(--u) * .4); }
+.md .lab b { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); }
+.md .lab-t { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(var(--u) * 8.5); letter-spacing: .2em; line-height: 1; margin-right: -.05em;
+  filter: drop-shadow(0 calc(var(--u) * .5) 0 rgba(60,34,4,.55)); }
+.md .lab .y26 { font-size: calc(var(--u) * 9.5); }
+.md .mrow { display: flex; align-items: center; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 3.5); }
+.md .g-word { font-size: calc(var(--u) * 40); }
+.medal { position: relative; flex: none; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; display: grid; place-items: center; }
+.medal .m-face { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #1d6c7c, #08303b 68%, #04202a);
+  box-shadow: 0 0 0 calc(var(--u) * .7) #f2b632, 0 0 0 calc(var(--u) * 1.4) rgba(255,230,160,.35), 0 0 calc(var(--u) * 7) rgba(255,214,110,.55), inset 0 0 calc(var(--u) * 5) rgba(0,0,0,.6); }
+.medal svg { position: relative; width: calc(var(--u) * 26); height: calc(var(--u) * 26); filter: drop-shadow(0 0 calc(var(--u) * 1.4) rgba(255,214,110,.75)); }
+.medal .m-glow { position: absolute; inset: calc(var(--u) * -14); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,226,140,.45), rgba(242,182,50,.1) 40%, transparent 65%); }
+
+/* controles (somem sozinhos; não aparecem no vídeo gravado) */
+#ui { position: fixed; right: 18px; bottom: 18px; display: flex; gap: 8px; z-index: 10; transition: opacity .4s; font-family: Arial, sans-serif; }
+#ui button { background: rgba(8,48,59,.85); color: #f6d27a; border: 1px solid #f2b632; border-radius: 8px; padding: 10px 14px; font-size: 15px; cursor: pointer; }
+#ui button.grande { font-weight: bold; padding: 10px 18px; }
+#ui #nomeCena { align-self: center; color: #c9b88f; font-size: 13px; margin-right: 6px; }
+body.quieto #ui { opacity: 0; pointer-events: none; }
+body.quieto { cursor: none; }
 </style>
 </head>
 <body>
-<header><h1>Pórtico LED · 1664×768</h1><span id="btns"></span></header>
-<main>
-  <div id="tela">
-    <iframe id="topo"></iframe>
-    <iframe id="colE"></iframe>
-    <iframe id="colD" style="transform: scaleX(-1)"></iframe>
-    <div class="cota m1">1 m</div>
-    <div class="cota tam">1664 × 768 px · pórtico de 3 m de altura (1 m = 256 px)</div>
+<div id="stage">
+  <div id="portico">
+    <div class="layer" id="bgfx"></div>
+    <svg class="layer" id="lines"></svg>
+    <div class="layer" id="sweep"></div>
+    <canvas class="layer" id="fx"></canvas>
   </div>
-</main>
-<footer>Prévia ao vivo. Os vídeos prontos (MP4) ficam na pasta <a href="videos/">videos/</a>. Clique numa modalidade para ver a tela dela; “Todas em sequência” passa uma depois da outra.</footer>
+  <div class="assoc" id="sl"><div class="g-glow"></div><div class="g-flare"></div><div class="a-txt"><div class="wbox"><div class="g-word a1">Associação</div><div class="g-word shine a1">Associação</div></div><div class="wbox"><div class="g-word a2">Volvo</div><div class="g-word shine a2">Volvo</div></div></div></div>
+  <div class="assoc" id="sr"><div class="g-glow"></div><div class="g-flare"></div><div class="a-txt"><div class="wbox"><div class="g-word a1">Associação</div><div class="g-word shine a1">Associação</div></div><div class="wbox"><div class="g-word a2">Volvo</div><div class="g-word shine a2">Volvo</div></div></div></div>
+  <div id="center"></div>
+  <canvas class="layer" id="fx2"></canvas>
+  <div class="layer" id="flash"></div>
+  <div class="layer" id="fade"></div>
+</div>
+<div id="ui">
+  <span id="nomeCena"></span>
+  <button id="bPrev" title="Tela anterior (seta ←)">◀</button>
+  <button id="bNext" title="Próxima tela (seta →)">▶</button>
+  <button id="bFull" class="grande" title="Tela cheia (tecla F)">⛶ Tela cheia</button>
+</div>
+
 <script src="comum.js"></script>
 <script>
-// medidas do pórtico (podem ser trocadas no endereço: ?w=1664&h=768&topo=256&col=256)
-const PW = +Q.get('w') || 1664, PH = +Q.get('h') || 768, T = +Q.get('topo') || 256, C = +Q.get('col') || 256;
-const tela = $('tela');
-tela.style.width = PW + 'px'; tela.style.height = PH + 'px';
-const pos = (el, x, y, w, h) => Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
-pos($('topo'), 0, 0, PW, T);
-pos($('colE'), 0, T, C, PH - T);
-pos($('colD'), PW - C, T, C, PH - T);
-document.querySelector('.cota.m1').style.height = T + 'px';
-const lat = `lateral.html?w=${C}&h=${PH - T}`;
-$('colE').src = lat; $('colD').src = lat;
-const abrir = (q, btn) => { $('topo').src = `topo.html?w=${PW}&h=${T}&${q}`; document.querySelectorAll('header button').forEach(b => b.classList.toggle('on', b === btn)); };
-const btns = $('btns');
-const add = (txt, q) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = () => abrir(q, b); btns.appendChild(b); return b; };
-const primeiro = add('Todas em sequência', 'seq');
-CENAS.forEach(c => add(c.nome || 'Abertura', 'cena=' + c.id));
-abrir('seq', primeiro);
-const fit = () => { const m = document.querySelector('main'); const s = Math.min((m.clientWidth - 260) / PW, (m.clientHeight - 90) / PH); tela.style.transform = `scale(${s})`; };
-addEventListener('resize', fit); fit();
+/* =========================================================
+   APRESENTAÇÃO DO PÓRTICO LED (1664 x 768, pórtico de 3 m → 1 m = 256 px)
+   Passa sozinha: abertura + todas as modalidades, em loop, sem precisar clicar.
+   Teclas: F = tela cheia · → próxima · ← anterior
+   Endereço:  ?dur=10  (segundos por tela)   ?cena=xadrez  (começa nessa tela)
+   Medidas:   ?w=1664&h=768&topo=256&col=256
+   ========================================================= */
+const W = +Q.get('w') || 1664, H = +Q.get('h') || 768, T = +Q.get('topo') || 256, C = +Q.get('col') || 256;
+const D = +Q.get('dur') || 10;          // duração de cada tela
+const u = T / 100;
+const stage = montarPalco(W, H);
+stage.style.setProperty('--u', u + 'px');
+for (const c of [$('fx'), $('fx2')]) { c.width = W; c.height = H; }
+const cx = $('fx').getContext('2d'), cx2 = $('fx2').getContext('2d');
+$('portico').style.clipPath = `polygon(0 0, ${W}px 0, ${W}px ${H}px, ${W - C}px ${H}px, ${W - C}px ${T}px, ${C}px ${T}px, ${C}px ${H}px, 0 ${H}px)`;
+
+// "Associação Volvo": em cima de cada coluna
+const SX = C / 2, SY = T / 2;
+const SC = [[SX, SY], [W - SX, SY]];
+SC.forEach(([x, y], i) => { const el = $(i ? 'sr' : 'sl'); el.style.left = x + 'px'; el.style.top = y + 'px'; });
+$('center').style.top = SY + 'px';
+$('flash').style.background = SC.map(([x, y]) => `radial-gradient(circle at ${x}px ${y}px, rgba(255,246,214,.9), rgba(255,214,120,.25) ${18 * u}px, transparent ${50 * u}px)`).join(',');
+
+// linhas douradas diagonais finas no topo
+const LINES = [[.10, -.1, .34, 1.1], [.20, -.1, .02, 1.1], [.90, -.1, .66, 1.1], [.80, -.1, .98, 1.1], [.40, -.1, .30, 1.1], [.60, -.1, .70, 1.1]];
+const svgL = $('lines');
+svgL.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svgL.innerHTML = LINES.map(l => `<line x1="${l[0] * W}" y1="${l[1] * T}" x2="${l[2] * W}" y2="${l[3] * T}" stroke-width="${(.25 * u).toFixed(2)}" opacity=".55"/>`).join('');
+const lineEls = [...svgL.children].map(el => { const n = el.getTotalLength(); el.style.strokeDasharray = n; return [el, n]; });
+
+// ---------- brilhos caindo (topo e colunas, ligando tudo) ----------
+const rnd = rng(7), span = H + 80, spanT = T + 60;
+const mk = (n, ymax, vmin, vmax) => Array.from({ length: n }, () => {
+  const big = rnd() < .1;
+  return { x: rnd() * W, y: rnd() * ymax, r: big ? 2.5 + rnd() * 4.5 : .7 + Math.pow(rnd(), 2) * 2.4, big,
+    vy: vmin + rnd() * (vmax - vmin) * (big ? .6 : 1), sw: .3 + rnd() * 1.1, sf: .3 + rnd() * 1.2, ph: rnd() * TAU,
+    tw: 1.5 + rnd() * 4, hue: 38 + rnd() * 12, lit: 60 + rnd() * 28 };
+});
+// 1) caem de cima até o chão: mais densos sobre as colunas
+const glitAll = mk(260, span, 30, 120);
+const glitCol = mk(520, span, 35, 130).map(p => { p.x = (p.x / W) * C; if (rnd() < .5) p.x = W - p.x; return p; });
+// 2) chuva só na faixa do topo
+const glitTop = mk(420, spanT, 18, 70);
+
+// ---------- contorno do pórtico com luzes descendo ----------
+const m = 5;
+const PATHS = [
+  [[W / 2, m], [m, m], [m, H]],                          // borda de fora, esquerda
+  [[W / 2, m], [W - m, m], [W - m, H]],                  // borda de fora, direita
+  [[W / 2, T - m], [C - m, T - m], [C - m, H]],          // borda de dentro, esquerda
+  [[W / 2, T - m], [W - C + m, T - m], [W - C + m, H]]   // borda de dentro, direita
+].map(pts => { let L = 0; const segs = []; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); segs.push([a, b, L, l]); L += l; } return { pts, segs, L }; });
+const ponto = (P, s) => { s = cl(s, 0, P.L); for (const [a, b, L0, l] of P.segs) if (s <= L0 + l) { const k = (s - L0) / l; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } return P.pts[P.pts.length - 1]; };
+// trilho dourado (desenhado uma vez)
+const trilho = document.createElement('canvas'); trilho.width = W; trilho.height = H;
+(() => { const t = trilho.getContext('2d');
+  for (const P of PATHS) {
+    const g = t.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fff1c1'); g.addColorStop(.35, '#f2b632'); g.addColorStop(1, '#a8680f');
+    t.strokeStyle = g; t.lineWidth = 2.2; t.lineJoin = 'round'; t.shadowColor = 'rgba(255,214,110,.8)'; t.shadowBlur = 8;
+    t.beginPath(); P.pts.forEach(([x, y], i) => i ? t.lineTo(x, y) : t.moveTo(x, y)); t.stroke();
+  }
+})();
+const COMETAS = 4, PER = 5.5, TAIL = 190;
+
+// ---------- explosão de brilhos quando as estrelas chegam ----------
+const burst = Array.from({ length: 110 }, () => {
+  const a = rnd() * TAU, v = 260 + Math.pow(rnd(), .6) * 700;
+  return { vx: Math.cos(a) * v, vy: Math.sin(a) * v * .6, r: 1 + rnd() * 2.6, life: .9 + rnd() * 1.3, hue: 38 + rnd() * 14, lit: 60 + rnd() * 30 };
+});
+
+// ---------- telas (abertura + modalidades) ----------
+const q = (el, s) => el.querySelector(s);
+const stars = ['sl', 'sr'].map((id, i) => { const el = $(id); return { el, txt: q(el, '.a-txt'), glow: q(el, '.g-glow'), flare: q(el, '.g-flare'), shines: [...el.querySelectorAll('.g-word.shine')] }; });
+let cenaIdx = -1, cena = null, E = {};
+const wordHTML = (txt, id) => `<div class="wbox" id="${id}"><div class="g-word">${txt}</div><div class="g-word shine">${txt}</div></div>`;
+function setCena(i) {
+  cenaIdx = i; cena = CENAS[i];
+  const c = $('center');
+  if (cena.id === 'abertura') {
+    c.innerHTML = `<div class="ab"><div class="words">${wordHTML('Melhores', 'w1')}${wordHTML('do ano', 'w2')}</div>
+      <div class="g-rule" id="rule"><i class="l"></i><b></b><span class="y26"><em>2</em><em>0</em><em>2</em><em>6</em></span><b></b><i class="r"></i></div></div>`;
+  } else {
+    c.innerHTML = `<div class="md">${wordHTML(cena.nome, 'nm')}</div>`;
+  }
+  E = { words: [...c.querySelectorAll('.wbox')], shines: [...c.querySelectorAll('.g-word.shine')], rule: $('rule'),
+    li: q(c, '.g-rule i.l'), ri: q(c, '.g-rule i.r'), bs: [...c.querySelectorAll('.g-rule b')], digits: [...c.querySelectorAll('#rule em')] };
+  c.style.transform = 'translate(-50%, -50%)';
+  const livre = W - 2 * (SX + 52 * u);
+  E.escala = Math.min(1, livre / c.offsetWidth, (T * .88) / c.offsetHeight);
+  if ($('nomeCena')) $('nomeCena').textContent = cena.nome || 'Abertura';
+}
+
+function word(el, t, t0) {
+  const p = seg(t, t0, t0 + 1.1), e = eo3(p), main = el.children[0];
+  el.style.opacity = cl(p * 2.2);
+  el.style.transform = `translateY(${(1 - e) * 5 * u}px) scale(${1.18 - .18 * e})`;
+  main.style.letterSpacing = el.children[1].style.letterSpacing = `${(.18 * (1 - e) - .01).toFixed(4)}em`;
+  el.style.filter = `blur(${((1 - e) * 1.6 * u).toFixed(2)}px)`;
+}
+
+const TB = 1.6; // quando as estrelas chegam (só no começo da apresentação)
+let FIM = 0;    // usado na gravação: some para o preto no fim do vídeo
+
+// g = tempo total desde o começo da apresentação (segundos)
+function render(g) {
+  const idx = Math.floor(g / D) % CENAS.length, t = g - Math.floor(g / D) * D;
+  if (idx !== cenaIdx) setCena(idx);
+  const tin = g < D ? TB + .4 : .5;   // quando o texto da tela entra
+
+  $('fade').style.opacity = Math.max(1 - eio(seg(g, 0, .8)), FIM ? eio(seg(g, FIM - .8, FIM)) : 0);
+  lineEls.forEach(([el, n], i) => { const p = eio(seg(g, .2 + i * .12, 1.6 + i * .12)); el.style.strokeDashoffset = n * (1 - p); });
+
+  // "Associação Volvo": entra no começo; depois flutua de leve e dá um "pulso" a cada tela nova
+  const ps = seg(g, .4, TB), es = eo3(ps), after = cl((g - TB) / .8);
+  const hit = g >= TB ? Math.exp(-(g - TB) * 2.2) : 0;
+  const pulso = t >= tin - .25 ? Math.exp(-(t - tin + .25) * 2.6) * (g < D ? 0 : 1) : 0;
+  stars.forEach((s, i) => {
+    const fl = Math.sin(((g - TB) / 5) * TAU + i * Math.PI);
+    s.el.style.opacity = cl(ps * 2.2);
+    s.txt.style.transform = `translate(-50%, -50%) translateY(${(-.8 * u * fl * after).toFixed(2)}px) scale(${((1.25 - .25 * es) * (1 + .04 * pulso)).toFixed(4)})`;
+    s.txt.style.filter = ps < 1 ? `blur(${((1 - es) * 1.6 * u).toFixed(2)}px)` : '';
+    s.glow.style.opacity = cl(seg(g, .9, TB) * .7 + hit * .5 + pulso * .45 + .08 * Math.sin(g * 2.4 + i), 0, 1.3);
+    s.glow.style.transform = `scale(${.6 + .4 * eo3(seg(g, .9, TB)) + hit * .3 + pulso * .2})`;
+    s.flare.style.opacity = cl(seg(g, 1.2, TB)) * (.7 + hit * .5 + pulso * .5) * (.8 + .2 * Math.sin(g * 3 + i * 2));
+    s.flare.style.transform = `scaleX(${(eo3(seg(g, 1.2, TB + .3)) * (1 + hit * .6 + pulso * .4)).toFixed(3)}) scaleY(${1 + hit + pulso})`;
+    const t0 = g < D ? TB + .2 : tin + 3.4 + i * .25;
+    s.shines.forEach((sh, j) => { const p = eio(seg(g < D ? g : t, t0 + j * .15, t0 + 1 + j * .15)); sh.style.backgroundPosition = `${(100 - 100 * p).toFixed(2)}% 0`; sh.style.opacity = p > 0 && p < 1 ? 1 : 0; });
+  });
+  $('flash').style.opacity = hit * .7 + pulso * .25;
+
+  // texto da tela: entra, brilha e sai
+  const sai = seg(t, D - .9, D - .1);
+  const c = $('center');
+  c.style.opacity = 1 - eio(sai);
+  c.style.filter = sai > 0 ? `blur(${(eio(sai) * 1.6 * u).toFixed(2)}px)` : '';
+  c.style.transform = `translate(-50%, -50%) scale(${(E.escala * (1 + .04 * eio(sai))).toFixed(4)})`;
+  if (cena.id === 'abertura') {
+    word(E.words[0], t, tin); word(E.words[1], t, tin + .45);
+    const pl = eo3(seg(t, tin + 1, tin + 2));
+    E.rule.style.opacity = cl(seg(t, tin + 1, tin + 1.2));
+    E.li.style.transform = `scaleX(${pl})`; E.li.style.transformOrigin = '100% 50%';
+    E.ri.style.transform = `scaleX(${pl})`; E.ri.style.transformOrigin = '0 50%';
+    E.bs.forEach(b => { const p = eback(seg(t, tin + 1.05, tin + 1.65)); b.style.transform = `rotate(${45 + 180 * (1 - p)}deg) scale(${p})`; });
+    E.digits.forEach((d, i) => { const p = eo3(seg(t, tin + 1.25 + i * .12, tin + 1.95 + i * .12)); d.style.opacity = p; d.style.transform = `translateY(${(1 - p) * 4 * u}px)`; d.style.filter = `blur(${(1 - p) * u}px)`; });
+  } else {
+    word(E.words[0], t, tin);
+  }
+  E.shines.forEach((s, i) => {
+    const t0 = t < tin + 4.5 ? tin + 2.4 : tin + 5.4, p = eio(seg(t, t0 + i * .2, t0 + 1.3 + i * .2));
+    s.style.backgroundPosition = `${(100 - 100 * p).toFixed(2)}% 0`; s.style.opacity = p > 0 && p < 1 ? 1 : 0;
+  });
+  const sw = t < tin + 3.5 ? seg(t, tin + 1.6, tin + 3.4) : seg(t, tin + 4.8, tin + 6.6);
+  $('sweep').style.opacity = sw > 0 && sw < 1 ? 1 : 0;
+  $('sweep').style.backgroundPosition = `${(100 - 100 * eio(sw)).toFixed(2)}% 0`;
+
+  // brilhos caindo (dentro do pórtico)
+  cx.clearRect(0, 0, W, H);
+  cx.globalCompositeOperation = 'lighter';
+  const ga = eio(seg(g, .2, 1.8));
+  const cair = (list, sp) => { for (const p of list) {
+    const y = ((p.y + p.vy * g) % sp) - 40;
+    const x = p.x + Math.sin(g * p.sf + p.ph) * p.sw * 8;
+    const tw = .45 + .55 * Math.max(0, Math.sin(g * p.tw + p.ph));
+    sparkle(cx, x, y, p.r, (p.big ? .3 : .95) * tw * ga, p.hue, p.lit, p.big, tw);
+  } };
+  cair(glitAll, span); cair(glitCol, span); cair(glitTop, spanT);
+  cx.globalCompositeOperation = 'source-over';
+
+  // contorno dourado + luzes brancas descendo pelo pórtico (na frente)
+  cx2.clearRect(0, 0, W, H);
+  cx2.globalAlpha = eio(seg(g, .3, 1.5));
+  cx2.drawImage(trilho, 0, 0);
+  cx2.globalCompositeOperation = 'lighter';
+  for (const P of PATHS) for (let k = 0; k < COMETAS; k++) {
+    const s = frac(g / PER + k / COMETAS) * (P.L + TAIL);
+    for (let j = 0; j < 26; j++) {
+      const sj = s - j * TAIL / 26; if (sj < 0 || sj > P.L) continue;
+      const [x, y] = ponto(P, sj), a = Math.pow(1 - j / 26, 1.6);
+      cx2.fillStyle = `rgba(255,${226 + 29 * a | 0},${150 + 100 * a | 0},${(a * .85).toFixed(3)})`;
+      cx2.beginPath(); cx2.arc(x, y, 1.2 + 1.6 * a, 0, TAU); cx2.fill();
+    }
+    if (s <= P.L) {
+      const [x, y] = ponto(P, s);
+      const h = cx2.createRadialGradient(x, y, 0, x, y, 16);
+      h.addColorStop(0, 'rgba(255,255,255,1)'); h.addColorStop(.25, 'rgba(255,246,220,.8)'); h.addColorStop(1, 'rgba(255,214,120,0)');
+      cx2.fillStyle = h; cx2.beginPath(); cx2.arc(x, y, 16, 0, TAU); cx2.fill();
+    }
+  }
+  // explosão das estrelas no começo
+  const tb = g - TB;
+  if (tb > 0 && tb < 2.4) for (const [sx, sy] of SC) for (const b of burst) {
+    if (tb > b.life) continue;
+    const kk = 1 - Math.exp(-tb * 3.2);
+    const x = sx + b.vx * kk / 3.2, y = sy + b.vy * kk / 3.2 + 40 * tb * tb;
+    const a = Math.pow(1 - tb / b.life, 1.5);
+    sparkle(cx2, x, y, b.r * (1 + .5 * (1 - a)), a, b.hue, b.lit, false, b.r > 2.2 ? 1 : 0);
+  }
+  cx2.globalCompositeOperation = 'source-over';
+  cx2.globalAlpha = 1;
+}
+
+window.render = render; window.D = D; window.TOTAL = D * CENAS.length;
+window.setFim = s => { FIM = s; };
+window.pronto = document.fonts.ready.then(() => { setCena(0); render(0); });
+
+// ---------- tocar no navegador ----------
+if (GRAVAR) $('ui').remove();
+else window.pronto.then(() => {
+  const ini = Math.max(0, CENAS.findIndex(c => c.id === Q.get('cena')));
+  let g0 = performance.now() / 1000 - ini * D;
+  // pular de tela (sem repetir a entrada das estrelas)
+  const ir = n => { const g = performance.now() / 1000 - g0; let k = Math.floor(g / D) + n; if (k < 1) k += CENAS.length; g0 = performance.now() / 1000 - k * D - .01; };
+  $('bNext').onclick = () => ir(1); $('bPrev').onclick = () => ir(-1);
+  const tela = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  $('bFull').onclick = tela;
+  addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') tela(); if (e.key === 'ArrowRight' || e.key === 'PageDown') ir(1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(-1); });
+  document.addEventListener('fullscreenchange', () => { $('bFull').textContent = document.fullscreenElement ? '✕ Sair da tela cheia' : '⛶ Tela cheia'; });
+  // esconde os botões e o mouse depois de 3 s parado
+  let tm; const acorda = () => { document.body.classList.remove('quieto'); clearTimeout(tm); tm = setTimeout(() => document.body.classList.add('quieto'), 3000); };
+  addEventListener('mousemove', acorda); acorda();
+  (function loop() { render(performance.now() / 1000 - g0); requestAnimationFrame(loop); })();
+});
 </script>
 </body>
 </html>
