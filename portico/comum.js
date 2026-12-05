@@ -5,24 +5,24 @@
 const Q = new URLSearchParams(location.search);
 const GRAVAR = Q.has('gravar');
 
-// Telas do topo: a primeira é a abertura; depois uma por modalidade (na ordem da premiação)
+// Telas do topo: a primeira é a abertura; depois uma por modalidade, em ordem alfabética
 const CENAS = [
   { id: 'abertura' },
-  { id: 'corrida',       nome: 'Corrida Associação Volvo', ic: 'corrida' },
-  { id: 'tenis',         nome: 'Tênis de Campo',           ic: 'tenis' },
-  { id: 'tenis-mesa',    nome: 'Tênis de Mesa',            ic: 'pingpong' },
-  { id: 'poker',         nome: 'Poker',                    ic: 'poker' },
-  { id: 'xadrez',        nome: 'Xadrez',                   ic: 'xadrez' },
-  { id: 'futevolei',     nome: 'Futevôlei',                ic: 'futevolei' },
-  { id: 'volei-areia',   nome: 'Vôlei de Areia',           ic: 'volei' },
-  { id: 'truco',         nome: 'Truco',                    ic: 'truco' },
   { id: 'basquete',      nome: 'Basquete 3x3',             ic: 'basquete' },
+  { id: 'cartola',       nome: 'Cartola',                  ic: 'cartola' },
+  { id: 'corrida',       nome: 'Corrida Associação Volvo', ic: 'corrida' },
+  { id: 'fut7-35',       nome: 'Fut-7 35+',                ic: 'fut7b' },
   { id: 'fut7-feminino', nome: 'Fut-7 Feminino',           ic: 'fut7b' },
   { id: 'fut7-livre',    nome: 'Fut-7 Livre',              ic: 'fut7b' },
-  { id: 'fut7-35',       nome: 'Fut-7 35+',                ic: 'fut7b' },
-  { id: 'volei-quadra',  nome: 'Vôlei de Quadra Masculino', ic: 'volei' },
   { id: 'futebol',       nome: 'Futebol Masculino',        ic: 'futsal' },
-  { id: 'cartola',       nome: 'Cartola',                  ic: 'cartola' }
+  { id: 'futevolei',     nome: 'Futevôlei',                ic: 'futevolei' },
+  { id: 'poker',         nome: 'Poker',                    ic: 'poker' },
+  { id: 'tenis',         nome: 'Tênis de Campo',           ic: 'tenis' },
+  { id: 'tenis-mesa',    nome: 'Tênis de Mesa',            ic: 'pingpong' },
+  { id: 'truco',         nome: 'Truco',                    ic: 'truco' },
+  { id: 'volei-areia',   nome: 'Vôlei de Areia',           ic: 'volei' },
+  { id: 'volei-quadra',  nome: 'Vôlei de Quadra Masculino', ic: 'volei' },
+  { id: 'xadrez',        nome: 'Xadrez',                   ic: 'xadrez' }
 ];
 
 // ícones das modalidades (os mesmos da apresentação)
