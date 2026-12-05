@@ -22,6 +22,8 @@
   .sheet { position: relative; width: 297mm; height: 210mm; display: flex; overflow: hidden; background: #fff;
     margin: 10mm auto; box-shadow: 0 10px 40px rgba(0,0,0,.4); page-break-after: always; break-after: page; }
   @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+  /* ?foto=1: só a folha, sem margem (usado para gerar o PDF leve em imagens) */
+  .foto .sheet { margin: 0; box-shadow: none; }
 
   .card { position: relative; width: 148.5mm; height: 210mm; display: flex; flex-direction: column; }
   /* fundo azul-petróleo (mesmo das outras artes) com luz suave + um toque dourado */
@@ -111,6 +113,7 @@
 <body><div id="out"></div>
 <script>
   const q = new URLSearchParams(location.search);
+  if (q.get('foto')) document.documentElement.classList.add('foto');
   // ?m=1,2  ou  ?m=1-20
   let nums = [];
   (q.get('m') || '1-24').split(',').forEach(p => {
