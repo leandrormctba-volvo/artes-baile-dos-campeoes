@@ -5,7 +5,7 @@ Uso:
   python gravar.py xadrez truco  -> só as telas cujo nome contém essas palavras
   python gravar.py --foto        -> só tira fotos de teste (pasta _fotos)
 
-Qualidade: desenha em 2x e reduz (bordas mais lisas), 60 quadros/s, H.264 de alta qualidade.
+Qualidade: 1664x768 exatos, 60 quadros/s, H.264 de alta qualidade.
 Precisa: Chrome, ffmpeg e o pacote websocket-client (pip install websocket-client).
 """
 import base64, json, os, queue, re, subprocess, sys, tempfile, threading, time, urllib.request
@@ -14,7 +14,7 @@ import websocket
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 FPS = int(os.environ.get('FPS', 60))
-SS = 2                       # supersampling (desenha em 2x)
+SS = int(os.environ.get('SS', 1))   # 1 = tamanho exato do painel (2 = desenha em 2x e reduz, bem mais lento)
 W, H = 1664, 768
 WORKERS = int(os.environ.get('WORKERS', 4))
 FOTOS = os.path.join(AQUI, '_fotos'); VIDEOS = os.path.join(AQUI, 'videos')
@@ -67,7 +67,7 @@ def foto():
         D = cmd('Runtime.evaluate', expression='D')['result']['value']
         for g in (0.9, 2.0, 5.0, D + 0.6, D + 5, 5 * D + 5, 13 * D + 5):
             cmd('Runtime.evaluate', expression=f'render({g})')
-            open(os.path.join(FOTOS, f'g{g:06.1f}.png'), 'wb').write(base64.b64decode(cmd('Page.captureScreenshot', format='png')['data']))
+            open(os.path.join(FOTOS, f'g{g:06.1f}.png'), 'wb').write(base64.b64decode(cmd('Page.captureScreenshot', format='png', optimizeForSpeed=True)['data']))
             print('foto', g, flush=True)
     finally:
         ws.close(); fechar(chrome)
@@ -91,7 +91,7 @@ def trabalhador(k, fila, erros):
             ini = round(i * D * FPS)
             for f in range(round(D * FPS)):
                 cmd('Runtime.evaluate', expression=f'render({(ini + f) / FPS})')
-                ff.stdin.write(base64.b64decode(cmd('Page.captureScreenshot', format='png')['data']))
+                ff.stdin.write(base64.b64decode(cmd('Page.captureScreenshot', format='png', optimizeForSpeed=True)['data']))
             ff.stdin.close(); ff.wait()
             print(f'pronto: portico-{i:02d}-{c}.mp4', flush=True)
         ws.close(); fechar(chrome)
