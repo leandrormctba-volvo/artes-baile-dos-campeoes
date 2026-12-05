@@ -4,9 +4,10 @@
      formando duas faces de 148,5 × 105 mm (uma para cada lado da mesa). A metade de cima sai de cabeça para baixo
      de propósito: depois de dobrada, as duas faces ficam em pé, de frente para quem está em cada lado.
      Uma folha A4 deitada leva duas plaquinhas lado a lado (cortar na linha do meio).
-     Visual igual ao da abertura da apresentação (bailedoscampeoes): fundo azul, "Melhores do Ano AV 2026"
+     Visual da abertura da apresentação (bailedoscampeoes), na cor azul-petróleo das artes: "Melhores do Ano AV 2026"
      em itálico com raios e brilhos dourados atrás; o número da mesa fica ao lado, dentro de um selo quadrado
      dourado com a estrela da abertura em cima.
+     Embaixo do título vai a modalidade de cada mesa (lista MODALIDADES no script, por número da mesa).
      No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; ex.: ?m=1-20 faz 10 folhas). -->
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
 <style>
@@ -19,21 +20,21 @@
   @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
 
   .card { position: relative; width: 148.5mm; height: 210mm; display: flex; flex-direction: column; }
-  /* fundo azul da abertura: manchas de luz azul + um toque dourado */
+  /* fundo azul-petróleo (mesmo das outras artes) com luz suave + um toque dourado */
   .face { position: relative; width: 148.5mm; height: 105mm; overflow: hidden;
     background:
-      radial-gradient(45% 55% at 22% 40%, rgba(47,143,232,.45), transparent 70%),
+      radial-gradient(45% 55% at 22% 40%, rgba(40,150,165,.45), transparent 70%),
       radial-gradient(40% 50% at 82% 30%, rgba(242,182,50,.16), transparent 70%),
-      radial-gradient(50% 60% at 70% 95%, rgba(32,110,200,.45), transparent 70%),
-      linear-gradient(135deg, #0a3f8f 0%, #0b3478 40%, #072456 75%, #04122e 100%); }
+      radial-gradient(50% 60% at 70% 95%, rgba(20,100,115,.5), transparent 70%),
+      linear-gradient(135deg, #1a6474 0%, #0e4351 40%, #08303b 72%, #041c24 100%); }
   .face.top { transform: rotate(180deg); }
   /* linhas finas de quadra, como no fundo da apresentação */
   .court { position: absolute; left: -10mm; top: 10mm; width: 170mm; height: 90mm; transform: rotate(-8deg);
-    border: .3mm solid rgba(160,205,255,.08); }
-  .court::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .3mm solid rgba(160,205,255,.08); }
-  .court::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30mm; height: 30mm; margin: -15mm; border-radius: 50%; border: .3mm solid rgba(160,205,255,.08); }
+    border: .3mm solid rgba(160,235,245,.08); }
+  .court::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .3mm solid rgba(160,235,245,.08); }
+  .court::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30mm; height: 30mm; margin: -15mm; border-radius: 50%; border: .3mm solid rgba(160,235,245,.08); }
   .dot { position: absolute; width: .6mm; height: .6mm; border-radius: 50%; background: rgba(220,235,255,.5); }
-  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,10,30,.45)); }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,14,18,.45)); }
 
   /* brilhos (raios dourados + luz) */
   .rays { position: absolute; border-radius: 50%; pointer-events: none;
@@ -48,11 +49,20 @@
   .left { position: absolute; left: 9mm; top: 0; bottom: 0; width: 80mm; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
   .left .rays { left: -32mm; top: 50%; width: 120mm; height: 120mm; margin-top: -60mm; opacity: .28; }
   .left .glow { left: -10mm; top: 50%; width: 80mm; height: 80mm; margin-top: -44mm; opacity: .55; }
-  .h1 { position: relative; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 12.4mm; line-height: .96; letter-spacing: -.02em;
+  .h1 { position: relative; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 11.2mm; line-height: .96; letter-spacing: -.02em;
     text-shadow: 0 .8mm 3mm rgba(0,0,0,.35); }
-  .bar { position: relative; display: block; width: 20mm; height: 1.3mm; margin: 4.5mm 0 0 1mm; transform: skewX(-30deg);
-    background: linear-gradient(90deg, #f2b632 0 62%, transparent 62% 72%, #2f8fe8 72%); }
-  .logo { position: relative; display: flex; align-items: center; gap: 2.2mm; margin-top: 5mm; opacity: .8; }
+  .bar { position: relative; display: block; width: 20mm; height: 1.3mm; margin: 3.6mm 0 0 1mm; transform: skewX(-30deg);
+    background: linear-gradient(90deg, #f2b632 0 62%, transparent 62% 72%, #3fb5bf 72%); }
+  .logo { position: relative; display: flex; align-items: center; gap: 2.2mm; margin-top: 4.2mm; opacity: .8; }
+  /* modalidade: rótulo pequeno + nome em destaque numa faixa dourada */
+  .mod { position: relative; margin-top: 4.6mm; }
+  .mod .lb { display: block; font-weight: 800; text-transform: uppercase; font-size: 2.7mm; letter-spacing: .28em; color: #ffe08a; }
+  .mod .nm { display: inline-block; margin-top: 1.6mm; padding: 1.5mm 4mm 1.4mm 3.2mm; border-radius: 1.2mm; transform: skewX(-12deg);
+    background: linear-gradient(100deg, #c98a1c 0%, #f2b632 30%, #ffe08a 55%, #f2b632 80%, #c98a1c 100%);
+    box-shadow: 0 0 4mm rgba(255,214,110,.35), 0 1mm 2.4mm rgba(0,0,0,.4); }
+  .mod .nm b { display: block; transform: skewX(12deg); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 4.6mm; line-height: 1;
+    letter-spacing: .01em; color: #062a33; white-space: nowrap; }
+  .mod .nm.long b { font-size: 3.8mm; } .mod .nm.xlong b { font-size: 3.1mm; }
   .logo img { height: 3.6mm; display: block; }
 
   /* lado direito: selo quadrado dourado com o número */
@@ -64,7 +74,7 @@
     box-shadow: 0 0 6mm rgba(255,214,110,.45), 0 3mm 6mm rgba(0,0,0,.5); }
   .badge .in { position: relative; width: 100%; height: 100%; border-radius: 4.8mm; overflow: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(90% 90% at 50% 30%, #1456b0 0%, #0a3477 50%, #051a45 100%); }
+    background: radial-gradient(90% 90% at 50% 30%, #237f91 0%, #0e4351 55%, #062a33 100%); }
   .badge .in::before { content: ''; position: absolute; inset: 1.4mm; border-radius: 3.6mm; border: .3mm solid rgba(255,224,140,.55); }
   .badge .in::after { content: ''; position: absolute; left: -30%; top: -60%; width: 60%; height: 220%; transform: rotate(28deg);
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent); }
@@ -98,6 +108,12 @@
     if (b) for (let i = a; i <= b; i++) nums.push(i); else nums.push(a);
   });
   if (nums.length % 2) nums.push(null);
+
+  // modalidade de cada mesa (número da mesa: 'Nome da modalidade'). Mesa sem modalidade aqui sai sem a faixa.
+  const MODALIDADES = {
+    1: 'Voleibol Masculino',
+    2: 'Voleibol Masculino',
+  };
 
   // estrela dourada facetada — a mesma da capa da apresentação (js/deck.js do bailedoscampeoes), sem animação
   let starN = 0;
@@ -145,12 +161,16 @@
     .map(([x, y]) => `<i class="dot" style="left:${x}mm;top:${y}mm"></i>`).join('');
   const SP = (x, y, s) => `<i class="spark" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm"></i>`;
 
+  const MOD = n => { const m = MODALIDADES[n]; if (!m) return '';
+    const c = m.length > 26 ? 'xlong' : m.length > 20 ? 'long' : '';
+    return `<div class="mod"><span class="lb">Modalidade:</span><span class="nm ${c}"><b>${m}</b></span></div>`; };
   const face = (n, cls) => `<div class="face ${cls}">
       <div class="court"></div>${DOTS}<div class="vig"></div>
       <div class="left">
         <div class="rays"></div><div class="glow"></div>
         <div class="h1">Melhores<br>do ano<br>AV 2026</div>
         <i class="bar"></i>
+        ${MOD(n)}
         <div class="logo"><img src="logo-associacao.png" alt="Associação"><img src="logo-volvo.png" alt="Volvo"></div>
       </div>
       <div class="right">
