@@ -7,10 +7,14 @@
      Visual da abertura da apresentação (bailedoscampeoes), na cor azul-petróleo das artes: "Melhores do Ano AV 2026"
      em itálico com raios e brilhos dourados atrás; o número da mesa fica ao lado, dentro de um selo quadrado
      dourado com a estrela da abertura em cima.
-     Embaixo do título vai a modalidade de cada mesa (lista MODALIDADES no script, por número da mesa).
-     No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; ex.: ?m=1-20 faz 10 folhas). -->
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+     Embaixo do título vão as modalidades de cada mesa (lista MODALIDADES no script, por número da mesa; várias ficam uma embaixo da outra).
+     No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; sem nada, faz da 1 à 23). -->
 <style>
+  /* fonte Montserrat salva no projeto (pasta fonts), para imprimir igual mesmo sem internet */
+  @font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 900; font-display: block; src: url('fonts/montserrat-900i.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 700; font-display: block; src: url('fonts/montserrat-700.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 800; font-display: block; src: url('fonts/montserrat-800.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 900; font-display: block; src: url('fonts/montserrat-900.woff2') format('woff2'); }
   @page { size: A4 landscape; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: #5b6b70; color: #fff; font-family: 'Montserrat', Arial, sans-serif;
@@ -63,6 +67,12 @@
   .mod .nm b { display: block; transform: skewX(12deg); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 4.6mm; line-height: 1;
     letter-spacing: .01em; color: #062a33; white-space: nowrap; }
   .mod .nm.long b { font-size: 3.8mm; } .mod .nm.xlong b { font-size: 3.1mm; }
+  /* várias modalidades: uma faixa embaixo da outra, um pouco menores */
+  .mod .nm { display: table; }
+  .mod.many2 .nm, .mod.many3 .nm { margin-top: 1.3mm; padding: 1.1mm 3.4mm 1mm 2.8mm; }
+  .mod.many2 .nm b { font-size: 4mm; } .mod.many3 .nm b { font-size: 3.6mm; }
+  .mod.many2 .nm.long b, .mod.many3 .nm.long b { font-size: 3.6mm; } .mod.many2 .nm.xlong b, .mod.many3 .nm.xlong b { font-size: 3.4mm; }
+  .face:has(.many3) .h1 { font-size: 10mm; } .face:has(.many3) .logo { margin-top: 3.2mm; }
   .logo img { height: 3.6mm; display: block; }
 
   /* lado direito: selo quadrado dourado com o número */
@@ -103,16 +113,24 @@
   const q = new URLSearchParams(location.search);
   // ?m=1,2  ou  ?m=1-20
   let nums = [];
-  (q.get('m') || '1,2').split(',').forEach(p => {
+  (q.get('m') || '1-23').split(',').forEach(p => {
     const [a, b] = p.split('-').map(Number);
     if (b) for (let i = a; i <= b; i++) nums.push(i); else nums.push(a);
   });
   if (nums.length % 2) nums.push(null);
 
   // modalidade de cada mesa (número da mesa: 'Nome da modalidade'). Mesa sem modalidade aqui sai sem a faixa.
+  const FUT = ['Futebol', 'Fut7', '35+'];
   const MODALIDADES = {
-    1: 'Voleibol Masculino',
-    2: 'Voleibol Masculino',
+    1: FUT, 2: FUT, 4: FUT, 5: FUT, 7: FUT, 8: FUT, 10: FUT, 11: FUT,
+    3: ['Fut7 Feminino'],
+    6: ['Tênis de Mesa', 'Xadrez'],
+    9: ['Basquete Masculino / Feminino', 'Cartola'],
+    12: ['Truco'],
+    13: ['Conselho', 'Equipe Lazer'], 14: ['Conselho', 'Equipe Lazer'], 15: ['Conselho', 'Equipe Lazer'],
+    16: ['Corrida AV'], 19: ['Corrida AV'], 22: ['Corrida AV'],
+    17: ['Vôlei Masculino', 'Vôlei de Areia'], 20: ['Vôlei Masculino', 'Vôlei de Areia'], 23: ['Vôlei Masculino', 'Vôlei de Areia'],
+    18: ['Poker'],
   };
 
   // estrela dourada facetada — a mesma da capa da apresentação (js/deck.js do bailedoscampeoes), sem animação
@@ -161,9 +179,10 @@
     .map(([x, y]) => `<i class="dot" style="left:${x}mm;top:${y}mm"></i>`).join('');
   const SP = (x, y, s) => `<i class="spark" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm"></i>`;
 
-  const MOD = n => { const m = MODALIDADES[n]; if (!m) return '';
-    const c = m.length > 26 ? 'xlong' : m.length > 20 ? 'long' : '';
-    return `<div class="mod"><span class="lb">Modalidade:</span><span class="nm ${c}"><b>${m}</b></span></div>`; };
+  const MOD = n => { let m = MODALIDADES[n]; if (!m) return ''; if (!Array.isArray(m)) m = [m];
+    const many = m.length > 1 ? ' many' + m.length : '';
+    const bars = m.map(x => `<span class="nm ${x.length > 26 ? 'xlong' : x.length > 20 ? 'long' : ''}"><b>${x}</b></span>`).join('');
+    return `<div class="mod${many}"><span class="lb">${m.length > 1 ? 'Modalidades' : 'Modalidade'}:</span>${bars}</div>`; };
   const face = (n, cls) => `<div class="face ${cls}">
       <div class="court"></div>${DOTS}<div class="vig"></div>
       <div class="left">
