@@ -8,7 +8,7 @@
      em itálico com raios e brilhos dourados atrás; o número da mesa fica ao lado, dentro de um selo quadrado
      dourado com a estrela da abertura em cima.
      Embaixo do título vão as modalidades de cada mesa (lista MODALIDADES no script, por número da mesa; várias ficam uma embaixo da outra).
-     No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; sem nada, faz da 1 à 23). -->
+     No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; sem nada, faz da 1 à 24). -->
 <style>
   /* fonte Montserrat salva no projeto (pasta fonts), para imprimir igual mesmo sem internet */
   @font-face { font-family: 'Montserrat'; font-style: italic; font-weight: 900; font-display: block; src: url('fonts/montserrat-900i.woff2') format('woff2'); }
@@ -113,7 +113,7 @@
   const q = new URLSearchParams(location.search);
   // ?m=1,2  ou  ?m=1-20
   let nums = [];
-  (q.get('m') || '1-23').split(',').forEach(p => {
+  (q.get('m') || '1-24').split(',').forEach(p => {
     const [a, b] = p.split('-').map(Number);
     if (b) for (let i = a; i <= b; i++) nums.push(i); else nums.push(a);
   });
@@ -131,6 +131,7 @@
     16: ['Corrida AV'], 19: ['Corrida AV'], 22: ['Corrida AV'],
     17: ['Vôlei Masculino', 'Vôlei de Areia'], 20: ['Vôlei Masculino', 'Vôlei de Areia'], 23: ['Vôlei Masculino', 'Vôlei de Areia'],
     18: ['Poker'],
+    // mesas 21 e 24: sem modalidade (saem sem a faixa)
   };
 
   // estrela dourada facetada — a mesma da capa da apresentação (js/deck.js do bailedoscampeoes), sem animação
