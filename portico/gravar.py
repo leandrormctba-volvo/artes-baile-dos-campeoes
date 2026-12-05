@@ -15,7 +15,7 @@ CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 FPS = int(os.environ.get('FPS', 60))
 SS = 2                       # supersampling (desenha em 2x)
 W, H = 1664, 768
-WORKERS = 6
+WORKERS = int(os.environ.get('WORKERS', 3))
 PARTES = os.path.join(AQUI, '_partes'); FOTOS = os.path.join(AQUI, '_fotos'); VIDEOS = os.path.join(AQUI, 'videos')
 for d in (PARTES, FOTOS, VIDEOS): os.makedirs(d, exist_ok=True)
 FOTO = '--foto' in sys.argv
@@ -91,7 +91,7 @@ if FOTO:
 chrome, ws, cmd = abrir(9399)
 TOTAL = cmd('Runtime.evaluate', expression='TOTAL')['result']['value']
 ws.close(); chrome.kill()
-N = int(TOTAL * FPS)
+N = int(os.environ.get('LIMITE', 0)) or int(TOTAL * FPS)
 cortes = [N * k // WORKERS for k in range(WORKERS + 1)]
 erros = []
 th = [threading.Thread(target=parte, args=(k, cortes[k], cortes[k + 1], erros)) for k in range(WORKERS)]
