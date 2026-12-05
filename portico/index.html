@@ -111,7 +111,10 @@ const stage = montarPalco(W, H);
 stage.style.setProperty('--u', u + 'px');
 for (const c of [$('fx'), $('fx2')]) { c.width = W; c.height = H; }
 const cx = $('fx').getContext('2d'), cx2 = $('fx2').getContext('2d');
-$('portico').style.clipPath = `polygon(0 0, ${W}px 0, ${W}px ${H}px, ${W - C}px ${H}px, ${W - C}px ${T}px, ${C}px ${T}px, ${C}px ${H}px, 0 ${H}px)`;
+// vão do meio: por padrão fica com o fundo verde, vazio (brilhos só no pórtico). ?vao=preto deixa o vão preto.
+const FORMA = `polygon(0 0, ${W}px 0, ${W}px ${H}px, ${W - C}px ${H}px, ${W - C}px ${T}px, ${C}px ${T}px, ${C}px ${H}px, 0 ${H}px)`;
+if (Q.get('vao') === 'preto') $('portico').style.clipPath = FORMA;
+else { $('fx').style.clipPath = FORMA; $('lines').style.clipPath = FORMA; }
 
 // "Associação Volvo": em cima de cada coluna
 const SX = C / 2, SY = T / 2;
@@ -174,7 +177,7 @@ function word(el, t, t0) {
   const p = seg(t, t0, t0 + 1.1), e = eo3(p), main = el.children[0];
   el.style.opacity = cl(p * 2.2);
   el.style.transform = `translateY(${(1 - e) * 5 * u}px) scale(${1.18 - .18 * e})`;
-  main.style.letterSpacing = el.children[1].style.letterSpacing = `${(.18 * (1 - e) - .01).toFixed(4)}em`;
+  main.style.letterSpacing = el.children[1].style.letterSpacing = `${(.07 * (1 - e) - .01).toFixed(4)}em`;
   el.style.filter = `blur(${((1 - e) * 1.6 * u).toFixed(2)}px)`;
 }
 
@@ -203,8 +206,7 @@ function render(g) {
     s.flare.style.opacity = cl(seg(g, 1.2, TB)) * (1 + hit * .5 + pulso * .5) * (.8 + .2 * Math.sin(g * 3 + i * 2));
     s.flare.style.transform = `scaleX(${(eo3(seg(g, 1.2, TB + .3)) * (1 + hit * .9 + pulso * .5)).toFixed(3)}) scaleY(${1 + hit * 1.5 + pulso})`;
     const pr = g < D ? seg(g, TB, TB + 1.2) : seg(t, tin - .25, tin + .95);
-    s.ring.style.opacity = pr > 0 && pr < 1 ? (1 - pr) * .9 : 0;
-    s.ring.style.transform = `scale(${.6 + eo3(pr) * 4})`;
+    s.ring.style.opacity = 0; // sem o círculo atrás da estrela
     const sh = g < D && g < TB + 1.2 ? seg(g, TB + .1, TB + 1.1) : seg(t, tin + 3.4 + i * .25, tin + 4.4 + i * .25);
     s.shine.setAttribute('x', -200 + eio(sh) * 1000);
   });
