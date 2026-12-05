@@ -4,38 +4,85 @@
      formando duas faces de 148,5 × 105 mm (uma para cada lado da mesa). A metade de cima sai de cabeça para baixo
      de propósito: depois de dobrada, as duas faces ficam em pé, de frente para quem está em cada lado.
      Uma folha A4 deitada leva duas plaquinhas lado a lado (cortar na linha do meio).
+     Visual igual ao da abertura da apresentação (bailedoscampeoes): fundo azul, "Melhores do Ano AV 2026"
+     em itálico com raios e brilhos dourados atrás; o número da mesa fica ao lado, dentro de um selo quadrado
+     dourado com a estrela da abertura em cima.
      No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; ex.: ?m=1-20 faz 10 folhas). -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
 <style>
   @page { size: A4 landscape; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: #5b6b70; color: #fff; font-family: 'Inter', Arial, sans-serif;
+  html, body { background: #5b6b70; color: #fff; font-family: 'Montserrat', Arial, sans-serif;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet { position: relative; width: 297mm; height: 210mm; display: flex; overflow: hidden; background: #fff;
     margin: 10mm auto; box-shadow: 0 10px 40px rgba(0,0,0,.4); page-break-after: always; break-after: page; }
   @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
 
   .card { position: relative; width: 148.5mm; height: 210mm; display: flex; flex-direction: column; }
+  /* fundo azul da abertura: manchas de luz azul + um toque dourado */
   .face { position: relative; width: 148.5mm; height: 105mm; overflow: hidden;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    background: radial-gradient(80% 95% at 50% 50%, #237f91 0%, #12566a 32%, #0b3c49 62%, #041c24 100%); }
+    background:
+      radial-gradient(45% 55% at 22% 40%, rgba(47,143,232,.45), transparent 70%),
+      radial-gradient(40% 50% at 82% 30%, rgba(242,182,50,.16), transparent 70%),
+      radial-gradient(50% 60% at 70% 95%, rgba(32,110,200,.45), transparent 70%),
+      linear-gradient(135deg, #0a3f8f 0%, #0b3478 40%, #072456 75%, #04122e 100%); }
   .face.top { transform: rotate(180deg); }
-  .beam { position: absolute; top: -40mm; width: 18mm; height: 200mm; transform: rotate(32deg);
-    background: linear-gradient(90deg, transparent, rgba(160,235,245,.07), transparent); }
-  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,14,18,.45)); }
-  .in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  /* linhas finas de quadra, como no fundo da apresentação */
+  .court { position: absolute; left: -10mm; top: 10mm; width: 170mm; height: 90mm; transform: rotate(-8deg);
+    border: .3mm solid rgba(160,205,255,.08); }
+  .court::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .3mm solid rgba(160,205,255,.08); }
+  .court::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30mm; height: 30mm; margin: -15mm; border-radius: 50%; border: .3mm solid rgba(160,205,255,.08); }
+  .dot { position: absolute; width: .6mm; height: .6mm; border-radius: 50%; background: rgba(220,235,255,.5); }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,10,30,.45)); }
 
-  .mda { font-weight: 900; text-transform: uppercase; font-size: 5.2mm; line-height: 1; letter-spacing: .02em;
-    text-shadow: 0 .6mm 2mm rgba(0,0,0,.3); }
-  .mda span { color: #f2b632; }
-  .ln { display: block; width: 46mm; height: .7mm; margin: 3.4mm 0 2.5mm; border-radius: .4mm;
-    background: linear-gradient(90deg, transparent, #f2b632 20%, #ffe2a0 50%, #f2b632 80%, transparent); }
-  .mesa { font-weight: 800; text-transform: uppercase; font-size: 7mm; letter-spacing: .5em; margin-right: -.5em; color: rgba(255,255,255,.92); }
-  .num { font-weight: 900; font-size: 44mm; line-height: .9; letter-spacing: -.02em; color: #f2b632; margin-top: 1mm;
-    background: linear-gradient(180deg, #ffe2a0 0%, #f2b632 45%, #c98d12 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 1mm 2.5mm rgba(0,0,0,.35)); }
-  .logos { display: flex; align-items: center; gap: 3mm; margin-top: 4mm; opacity: .95; }
-  .logos img { height: 4.6mm; display: block; filter: drop-shadow(0 .4mm 1.2mm rgba(0,0,0,.3)); }
+  /* brilhos (raios dourados + luz) */
+  .rays { position: absolute; border-radius: 50%; pointer-events: none;
+    background: repeating-conic-gradient(from 0deg, rgba(242,182,50,.9) 0deg 3deg, transparent 3deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 58%); mask-image: radial-gradient(circle, #000 0%, transparent 58%); }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,226,140,.55), rgba(242,182,50,.16) 42%, transparent 70%); }
+  .spark { position: absolute; background: #fff7d6; filter: drop-shadow(0 0 .8mm #ffe08a);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+
+  /* lado esquerdo: título da abertura */
+  .left { position: absolute; left: 9mm; top: 0; bottom: 0; width: 80mm; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .left .rays { left: -32mm; top: 50%; width: 120mm; height: 120mm; margin-top: -60mm; opacity: .28; }
+  .left .glow { left: -10mm; top: 50%; width: 80mm; height: 80mm; margin-top: -44mm; opacity: .55; }
+  .h1 { position: relative; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 12.4mm; line-height: .96; letter-spacing: -.02em;
+    text-shadow: 0 .8mm 3mm rgba(0,0,0,.35); }
+  .bar { position: relative; display: block; width: 20mm; height: 1.3mm; margin: 4.5mm 0 0 1mm; transform: skewX(-30deg);
+    background: linear-gradient(90deg, #f2b632 0 62%, transparent 62% 72%, #2f8fe8 72%); }
+  .logo { position: relative; display: flex; align-items: center; gap: 2.2mm; margin-top: 5mm; opacity: .8; }
+  .logo img { height: 3.6mm; display: block; }
+
+  /* lado direito: selo quadrado dourado com o número */
+  .right { position: absolute; right: 9mm; top: 50%; width: 46mm; height: 46mm; margin-top: -20mm; z-index: 3; }
+  .right .rays { left: 50%; top: 50%; width: 110mm; height: 110mm; margin: -55mm; opacity: .42; }
+  .right .glow { left: 50%; top: 50%; width: 76mm; height: 76mm; margin: -38mm; }
+  .badge { position: absolute; inset: 0; border-radius: 6mm; padding: 1.3mm; transform: rotate(0deg);
+    background: conic-gradient(from 210deg, #7a4a08, #f2b632, #fff3c4, #c98a1c, #ffe08a, #7a4a08, #f2b632, #fff3c4, #c98a1c, #7a4a08);
+    box-shadow: 0 0 6mm rgba(255,214,110,.45), 0 3mm 6mm rgba(0,0,0,.5); }
+  .badge .in { position: relative; width: 100%; height: 100%; border-radius: 4.8mm; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(90% 90% at 50% 30%, #1456b0 0%, #0a3477 50%, #051a45 100%); }
+  .badge .in::before { content: ''; position: absolute; inset: 1.4mm; border-radius: 3.6mm; border: .3mm solid rgba(255,224,140,.55); }
+  .badge .in::after { content: ''; position: absolute; left: -30%; top: -60%; width: 60%; height: 220%; transform: rotate(28deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent); }
+  .mesa { position: relative; font-weight: 800; text-transform: uppercase; font-size: 3.9mm; letter-spacing: .45em; margin: 3mm -.45em 0 0; color: #ffe08a; }
+  .num { position: relative; font-weight: 900; font-style: italic; font-size: 27mm; line-height: 1; letter-spacing: -.04em; margin: -.5mm 0 0 -1.5mm;
+    background: linear-gradient(180deg, #fff3c4 0%, #ffe08a 25%, #f2b632 55%, #b8801c 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 .6mm 1.2mm rgba(0,0,0,.5)); }
+  .num.n2 { font-size: 22mm; } .num.n3 { font-size: 16mm; }
+  /* cantos em losango no selo */
+  .gem { position: absolute; width: 2.6mm; height: 2.6mm; transform: rotate(45deg); z-index: 2;
+    background: linear-gradient(135deg, #fff3c4, #f2b632 50%, #8a5a10); box-shadow: 0 0 1.5mm rgba(255,214,110,.8); }
+  /* estrela da abertura em cima do selo */
+  .star { position: absolute; left: 50%; top: -11mm; width: 17mm; height: 17mm; margin-left: -8.5mm; z-index: 4;
+    filter: drop-shadow(0 0 2mm rgba(255,214,110,.8)) drop-shadow(0 1.2mm 2mm rgba(0,0,0,.45)); }
+  .star svg { width: 100%; height: 100%; display: block; }
+  .flare { position: absolute; left: 50%; top: -2.5mm; width: 60mm; height: 1mm; margin-left: -30mm; z-index: 3; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,250,225,.95), rgba(255,214,120,.35) 35%, transparent 70%); }
 
   /* linha da dobra (no meio da plaquinha) e linha de corte (entre as duas plaquinhas) */
   .fold { position: absolute; left: 0; right: 0; top: 105mm; height: 0; border-top: .25mm dashed rgba(255,255,255,.35); z-index: 5; }
@@ -51,15 +98,74 @@
     if (b) for (let i = a; i <= b; i++) nums.push(i); else nums.push(a);
   });
   if (nums.length % 2) nums.push(null);
+
+  // estrela dourada facetada — a mesma da capa da apresentação (js/deck.js do bailedoscampeoes), sem animação
+  let starN = 0;
+  const STAR = () => {
+    const u = 's' + (starN++) + '_';
+    const C = 300, R = 276, r = 116, L = [-0.55, -0.83];
+    const P = (a, rad) => [C + rad * Math.cos(a * Math.PI / 180), C + rad * Math.sin(a * Math.PI / 180)];
+    const pal = [[58, 30, 2], [150, 92, 12], [224, 162, 42], [255, 224, 140], [255, 250, 228]];
+    const col = t => { t = Math.max(0, Math.min(1, t)) * (pal.length - 1); const i = Math.min(pal.length - 2, Math.floor(t)), f = t - i;
+      return `rgb(${pal[i].map((v, k) => Math.round(v + (pal[i + 1][k] - v) * f)).join(',')})`; };
+    const f1 = v => v.toFixed(1);
+    let defs = '', facets = '', ridges = '', outline = [];
+    for (let k = 0; k < 5; k++) {
+      const a = -90 + 72 * k, O = P(a, R), Ia = P(a - 36, r), Ib = P(a + 36, r);
+      outline.push(Ia, O);
+      [Ia, Ib].forEach((I, j) => {
+        let nx = -(O[1] - I[1]), ny = O[0] - I[0];
+        const mx = (O[0] + I[0]) / 2 - C, my = (O[1] + I[1]) / 2 - C;
+        if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+        const n = Math.hypot(nx, ny), t = .5 + .6 * ((nx / n) * L[0] + (ny / n) * L[1]);
+        const id = `${u}f${k}${j}`;
+        defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${C}" y1="${C}" x2="${f1((O[0] + I[0]) / 2)}" y2="${f1((O[1] + I[1]) / 2)}">
+          <stop offset="0" stop-color="${col(t - .28)}"/><stop offset=".55" stop-color="${col(t)}"/><stop offset=".9" stop-color="${col(t + .22)}"/><stop offset="1" stop-color="${col(t - .05)}"/></linearGradient>`;
+        facets += `<path d="M${C} ${C}L${I.map(f1)}L${O.map(f1)}Z" fill="url(#${id})"/>`;
+      });
+      ridges += `<path d="M${C} ${C}L${O.map(f1)}" stroke="#fff6d8" stroke-opacity=".75" stroke-width="2.2"/>`;
+      ridges += `<path d="M${C} ${C}L${Ia.map(f1)}" stroke="#3a1e02" stroke-opacity=".55" stroke-width="1.6"/>`;
+    }
+    const pts = outline.map(p => p.map(f1).join(' ')).join(' L');
+    return `<svg viewBox="0 0 600 600"><defs>${defs}
+        <linearGradient id="${u}rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#c98a1c"/><stop offset=".6" stop-color="#ffe08a"/><stop offset="1" stop-color="#7a4a08"/></linearGradient>
+        <radialGradient id="${u}sg" cx=".4" cy=".34" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="${u}gem" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff6d0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M${pts}Z" fill="none" stroke="#2a1500" stroke-opacity=".55" stroke-width="16" stroke-linejoin="round"/>
+      <g>${facets}</g><g fill="none" stroke-linecap="round">${ridges}</g>
+      <path d="M${pts}Z" fill="url(#${u}sg)"/>
+      <path d="M${pts}Z" fill="none" stroke="url(#${u}rim)" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="${C}" cy="${C}" r="34" fill="url(#${u}gem)"/>
+      <path d="M${C} ${C - 16}L${C + 6} ${C}L${C} ${C + 16}L${C - 6} ${C}Z" fill="#fff"/></svg>`;
+  };
+
+  // pontinhos de luz (fixos, iguais em todas as faces)
+  const DOTS = [[12,10],[40,6],[70,14],[96,8],[138,12],[6,52],[60,92],[90,98],[120,94],[142,60],[30,96],[104,20]]
+    .map(([x, y]) => `<i class="dot" style="left:${x}mm;top:${y}mm"></i>`).join('');
+  const SP = (x, y, s) => `<i class="spark" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm"></i>`;
+
   const face = (n, cls) => `<div class="face ${cls}">
-      <div class="beam" style="left:20mm"></div><div class="beam" style="left:95mm"></div><div class="vig"></div>
-      <div class="in">
-        <div class="mda">Melhores do Ano <span>AV 2026</span></div>
-        <i class="ln"></i>
-        <div class="mesa">Mesa</div>
-        <div class="num">${n}</div>
-        <div class="logos"><img src="logo-associacao.png" alt="Associação"><img src="logo-volvo.png" alt="Volvo"></div>
-      </div></div>`;
+      <div class="court"></div>${DOTS}<div class="vig"></div>
+      <div class="left">
+        <div class="rays"></div><div class="glow"></div>
+        <div class="h1">Melhores<br>do ano<br>AV 2026</div>
+        <i class="bar"></i>
+        <div class="logo"><img src="logo-associacao.png" alt="Associação"><img src="logo-volvo.png" alt="Volvo"></div>
+      </div>
+      <div class="right">
+        <div class="rays"></div><div class="glow"></div>
+        <div class="badge"><div class="in">
+          <div class="mesa">Mesa</div>
+          <div class="num ${String(n).length > 2 ? 'n3' : String(n).length > 1 ? 'n2' : ''}">${n}</div>
+        </div></div>
+        <i class="gem" style="left:-1.3mm;top:50%;margin-top:-1.3mm"></i><i class="gem" style="right:-1.3mm;top:50%;margin-top:-1.3mm"></i>
+        <i class="gem" style="left:50%;bottom:-1.3mm;margin-left:-1.3mm"></i>
+        <i class="flare"></i>
+        <div class="star">${STAR()}</div>
+        ${SP(-6, -4, 3)}${SP(48, 4, 2.4)}${SP(44, 44, 2)}${SP(-5, 40, 1.8)}
+      </div>
+    </div>`;
   const card = n => n == null ? '<div class="card" style="background:#fff"></div>'
     : `<div class="card">${face(n, 'top')}${face(n, 'bottom')}<i class="fold"></i></div>`;
   let h = '';
