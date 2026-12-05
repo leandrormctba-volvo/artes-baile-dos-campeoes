@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Plaquinha de mesa (A5 dobrada) — Melhores do Ano AV 2026</title>
+<!-- Plaquinha de mesa: cada plaquinha é um A5 em pé (148,5 × 210 mm) dobrado ao meio na linha pontilhada,
+     formando duas faces de 148,5 × 105 mm (uma para cada lado da mesa). A metade de cima sai de cabeça para baixo
+     de propósito: depois de dobrada, as duas faces ficam em pé, de frente para quem está em cada lado.
+     Uma folha A4 deitada leva duas plaquinhas lado a lado (cortar na linha do meio).
+     No endereço: ?m=1,2 escolhe os números das mesas (de 2 em 2 por folha; ex.: ?m=1-20 faz 10 folhas). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #5b6b70; color: #fff; font-family: 'Inter', Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { position: relative; width: 297mm; height: 210mm; display: flex; overflow: hidden; background: #fff;
+    margin: 10mm auto; box-shadow: 0 10px 40px rgba(0,0,0,.4); page-break-after: always; break-after: page; }
+  @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+
+  .card { position: relative; width: 148.5mm; height: 210mm; display: flex; flex-direction: column; }
+  .face { position: relative; width: 148.5mm; height: 105mm; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(80% 95% at 50% 50%, #237f91 0%, #12566a 32%, #0b3c49 62%, #041c24 100%); }
+  .face.top { transform: rotate(180deg); }
+  .beam { position: absolute; top: -40mm; width: 18mm; height: 200mm; transform: rotate(32deg);
+    background: linear-gradient(90deg, transparent, rgba(160,235,245,.07), transparent); }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(2,14,18,.45)); }
+  .in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+
+  .mda { font-weight: 900; text-transform: uppercase; font-size: 5.2mm; line-height: 1; letter-spacing: .02em;
+    text-shadow: 0 .6mm 2mm rgba(0,0,0,.3); }
+  .mda span { color: #f2b632; }
+  .ln { display: block; width: 46mm; height: .7mm; margin: 3.4mm 0 2.5mm; border-radius: .4mm;
+    background: linear-gradient(90deg, transparent, #f2b632 20%, #ffe2a0 50%, #f2b632 80%, transparent); }
+  .mesa { font-weight: 800; text-transform: uppercase; font-size: 7mm; letter-spacing: .5em; margin-right: -.5em; color: rgba(255,255,255,.92); }
+  .num { font-weight: 900; font-size: 44mm; line-height: .9; letter-spacing: -.02em; color: #f2b632; margin-top: 1mm;
+    background: linear-gradient(180deg, #ffe2a0 0%, #f2b632 45%, #c98d12 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1mm 2.5mm rgba(0,0,0,.35)); }
+  .logos { display: flex; align-items: center; gap: 3mm; margin-top: 4mm; opacity: .95; }
+  .logos img { height: 4.6mm; display: block; filter: drop-shadow(0 .4mm 1.2mm rgba(0,0,0,.3)); }
+
+  /* linha da dobra (no meio da plaquinha) e linha de corte (entre as duas plaquinhas) */
+  .fold { position: absolute; left: 0; right: 0; top: 105mm; height: 0; border-top: .25mm dashed rgba(255,255,255,.35); z-index: 5; }
+  .cut { position: absolute; top: 0; bottom: 0; left: 148.5mm; width: 0; border-left: .25mm solid rgba(255,255,255,.55); z-index: 5; }
+</style></head>
+<body><div id="out"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  // ?m=1,2  ou  ?m=1-20
+  let nums = [];
+  (q.get('m') || '1,2').split(',').forEach(p => {
+    const [a, b] = p.split('-').map(Number);
+    if (b) for (let i = a; i <= b; i++) nums.push(i); else nums.push(a);
+  });
+  if (nums.length % 2) nums.push(null);
+  const face = (n, cls) => `<div class="face ${cls}">
+      <div class="beam" style="left:20mm"></div><div class="beam" style="left:95mm"></div><div class="vig"></div>
+      <div class="in">
+        <div class="mda">Melhores do Ano <span>AV 2026</span></div>
+        <i class="ln"></i>
+        <div class="mesa">Mesa</div>
+        <div class="num">${n}</div>
+        <div class="logos"><img src="logo-associacao.png" alt="Associação"><img src="logo-volvo.png" alt="Volvo"></div>
+      </div></div>`;
+  const card = n => n == null ? '<div class="card" style="background:#fff"></div>'
+    : `<div class="card">${face(n, 'top')}${face(n, 'bottom')}<i class="fold"></i></div>`;
+  let h = '';
+  for (let i = 0; i < nums.length; i += 2)
+    h += `<div class="sheet">${card(nums[i])}${card(nums[i + 1])}<i class="cut"></i></div>`;
+  document.getElementById('out').innerHTML = h;
+</script>
+</body></html>
