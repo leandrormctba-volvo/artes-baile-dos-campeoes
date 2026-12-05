@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pórtico — Lateral (brilhos)</title>
+<link rel="stylesheet" href="comum.css">
+<style>
+#bgfx { background:
+    radial-gradient(90% 40% at 50% 50%, rgba(242,182,50,.10), transparent 70%),
+    radial-gradient(120% 60% at 50% 50%, rgba(26,100,116,.85), transparent 80%),
+    linear-gradient(180deg, #0a3a46 0%, #08303b 40%, #041a21 100%); }
+/* feixe de luz que sobe pela coluna */
+.feixe { position: absolute; left: 0; right: 0; height: 45%; mix-blend-mode: screen;
+  background: linear-gradient(180deg, transparent, rgba(255,226,150,.10) 40%, rgba(255,240,200,.20) 50%, rgba(255,226,150,.10) 60%, transparent); }
+/* trilhos dourados nas bordas */
+.trilho { position: absolute; top: 0; bottom: 0; width: calc(var(--u) * 1.1);
+  background: linear-gradient(180deg, transparent, #a8680f 6%, #f6d27a 30%, #fff1c1 50%, #f6d27a 70%, #a8680f 94%, transparent);
+  box-shadow: 0 0 calc(var(--u) * 3) rgba(255,214,110,.45); opacity: .9; }
+.trilho.e { left: calc(var(--u) * 5); } .trilho.d { right: calc(var(--u) * 5); }
+/* estrelas empilhadas */
+.g-star { left: 50%; width: calc(var(--u) * 70); height: calc(var(--u) * 70); margin: calc(var(--u) * -35) 0 0 calc(var(--u) * -35); }
+.g-star .star-svg { width: calc(var(--u) * 62); height: calc(var(--u) * 62); }
+.g-star .g-glow { inset: calc(var(--u) * -30); }
+.g-star .g-flare { width: calc(var(--u) * 110); height: calc(var(--u) * 1.6); margin: calc(var(--u) * -.8) 0 0 calc(var(--u) * -55); }
+.g-star .g-ring { width: calc(var(--u) * 56); height: calc(var(--u) * 56); margin: calc(var(--u) * -28); }
+.g-star .rays { width: calc(var(--u) * 210); height: calc(var(--u) * 210); margin: calc(var(--u) * -105); }
+/* linha vertical com losango entre as estrelas */
+.elo { position: absolute; left: 50%; width: calc(var(--u) * 6); margin-left: calc(var(--u) * -3); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 3); }
+.elo i { display: block; width: calc(var(--u) * .5); flex: 1; background: linear-gradient(180deg, transparent, #f2b632); }
+.elo i.b { background: linear-gradient(180deg, #f2b632, transparent); }
+.elo b { width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6); background: #f2b632; transform: rotate(45deg); box-shadow: 0 0 calc(var(--u) * 2.5) rgba(255,214,110,.9); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="bgfx"></div>
+  <div class="layer" id="vig"></div>
+  <div class="feixe" id="f1"></div><div class="feixe" id="f2"></div>
+  <canvas class="layer" id="fx"></canvas>
+  <div class="trilho e"></div><div class="trilho d"></div>
+  <div id="elos"></div>
+  <div id="stars"></div>
+  <canvas class="layer" id="fx2"></canvas>
+</div>
+
+<script src="comum.js"></script>
+<script>
+/* =========================================================
+   LATERAL DO PÓRTICO — colunas com brilhos. Loop perfeito de 10 s
+   (o fim emenda no começo, pode repetir sem parar).
+   Tamanho em pixels: ?w=256&h=512 (padrão: coluna de 1 m x 2 m)
+   ========================================================= */
+const W = +Q.get('w') || 256, H = +Q.get('h') || 512, u = W / 100, DUR = 10;
+const stage = montarPalco(W, H);
+stage.style.setProperty('--u', u + 'px');
+for (const c of [$('fx'), $('fx2')]) { c.width = W; c.height = H; }
+const cx = $('fx').getContext('2d'), cx2 = $('fx2').getContext('2d');
+const w = (n) => n * TAU / DUR; // frequência que fecha o loop (n voltas em 10 s)
+
+// estrelas: quantas couberem (uma a cada ~1,7 larguras de coluna)
+const nStars = Math.max(1, Math.min(5, Math.round(H / W * .75)));
+const ys = Array.from({ length: nStars }, (_, i) => H * (i + .5) / nStars);
+$('stars').innerHTML = ys.map((y, i) => `<div class="g-star" style="top:${y}px"><div class="rays"></div><div class="g-glow"></div><div class="g-ring"></div><div class="g-flare"></div></div>`).join('');
+const stars = [...document.querySelectorAll('.g-star')].map((el, i) => {
+  el.insertAdjacentHTML('beforeend', starSVG('s' + i));
+  const q = s => el.querySelector(s);
+  return { el, svg: q('.star-svg'), glow: q('.g-glow'), flare: q('.g-flare'), ring: q('.g-ring'), rays: q('.rays'), shine: q('.star-shine') };
+});
+// elos entre as estrelas (e nas pontas)
+const R = 36 * u;
+const elos = [];
+for (let i = 0; i <= nStars; i++) {
+  const top = i === 0 ? 0 : ys[i - 1] + R, bot = i === nStars ? H : ys[i] - R;
+  if (bot - top < 12 * u) continue;
+  elos.push(`<div class="elo" style="top:${top}px;height:${bot - top}px"><i class="a"></i><b></b><i class="b"></i></div>`);
+}
+$('elos').innerHTML = elos.join('');
+const eloEls = [...document.querySelectorAll('.elo b')];
+
+// brilhos subindo — velocidades e piscadas "redondas" para o loop fechar certinho
+const rnd = rng(11), span = H + 120;
+const glit = Array.from({ length: Math.round(W * H / (1920 * 1080) * 1600) }, () => {
+  const big = rnd() < .14;
+  return { x: rnd() * W, y: rnd() * span, r: (big ? 3 + rnd() * 5 : .8 + Math.pow(rnd(), 2.2) * 3) * Math.max(1, u / 6), big,
+    vy: span * (1 + Math.floor(rnd() * (big ? 1 : 3))) / DUR, sw: .4 + rnd() * 1.2, sf: w(1 + Math.floor(rnd() * 3)), ph: rnd() * TAU,
+    tw: w(4 + Math.floor(rnd() * 16)), hue: 38 + rnd() * 12, lit: 58 + rnd() * 28 };
+});
+// cintilações fixas (estrelinhas que acendem e apagam)
+const twk = Array.from({ length: Math.round(H / u / 5) }, () => ({ x: (.12 + rnd() * .76) * W, y: rnd() * H, r: (2 + rnd() * 2.5) * u / 6, f: w(1 + Math.floor(rnd() * 3)), ph: rnd() * TAU }));
+
+function render(t) {
+  // feixes de luz subindo (2 por volta)
+  const fh = H * .45;
+  [$('f1'), $('f2')].forEach((f, i) => { const p = frac(t / DUR * 2 + i * .5); f.style.top = `${H - p * (H + fh)}px`; });
+
+  // estrelas: balançam, pulsam e recebem um reflexo em cascata (de baixo para cima)
+  stars.forEach((s, i) => {
+    const ph = i / stars.length * TAU;
+    s.svg.style.transform = `translateY(${(Math.sin(w(2) * t + ph) * 1.6 * u).toFixed(2)}px) rotate(${(5 * Math.sin(w(1) * t + ph)).toFixed(2)}deg) scale(${(1 + .03 * Math.sin(w(3) * t + ph)).toFixed(4)})`;
+    s.glow.style.opacity = (.75 + .25 * Math.sin(w(2) * t + ph)).toFixed(3);
+    s.flare.style.opacity = (.55 + .45 * Math.sin(w(3) * t + ph)).toFixed(3);
+    s.flare.style.transform = `scaleX(${(.8 + .3 * Math.sin(w(2) * t + ph)).toFixed(3)})`;
+    s.rays.style.transform = `rotate(${(30 * t / DUR * (i % 2 ? -1 : 1)).toFixed(2)}deg)`;
+    s.rays.style.opacity = (.7 + .3 * Math.sin(w(1) * t + ph)).toFixed(3);
+    const order = stars.length - 1 - i; // de baixo para cima
+    const pc = frac(t / (DUR / 2) - order * .09) * (DUR / 2);
+    s.shine.setAttribute('x', -200 + eio(seg(pc, 0, 1)) * 1000);
+    const pr = seg(pc, .15, 1.6);
+    s.ring.style.opacity = pr > 0 && pr < 1 ? (1 - pr) * .8 : 0;
+    s.ring.style.transform = `scale(${.7 + eo3(pr) * 2.6})`;
+  });
+  eloEls.forEach((b, i) => { const a = .5 + .5 * Math.sin(w(2) * t + i * 1.3); b.style.opacity = (.55 + .45 * a).toFixed(3); b.style.transform = `rotate(45deg) scale(${(.85 + .3 * a).toFixed(3)})`; });
+
+  // brilhos subindo
+  cx.clearRect(0, 0, W, H);
+  cx.globalCompositeOperation = 'lighter';
+  for (const p of glit) {
+    const y = span - frac((p.y + p.vy * t) / span) * span - 60;
+    const x = p.x + Math.sin(t * p.sf + p.ph) * p.sw * 2 * u;
+    const tw = .45 + .55 * Math.max(0, Math.sin(t * p.tw + p.ph));
+    sparkle(cx, x, y, p.r, (p.big ? .3 : .9) * tw, p.hue, p.lit, p.big, tw);
+  }
+  cx.globalCompositeOperation = 'source-over';
+
+  // luzes correndo nos trilhos + cintilações (na frente)
+  cx2.clearRect(0, 0, W, H);
+  cx2.globalCompositeOperation = 'lighter';
+  const xs = [5.55 * u, W - 5.55 * u], tail = H * .16;
+  xs.forEach((x, side) => {
+    for (let c = 0; c < 3; c++) {
+      const p = frac(t / DUR * 2 + c / 3 + side * .17);
+      const y = H + tail - p * (H + 2 * tail);
+      const g = cx2.createLinearGradient(0, y, 0, y + tail);
+      g.addColorStop(0, 'rgba(255,252,235,1)'); g.addColorStop(.15, 'rgba(255,220,140,.7)'); g.addColorStop(1, 'rgba(255,200,90,0)');
+      cx2.fillStyle = g; cx2.fillRect(x - .9 * u, y, 1.8 * u, tail);
+      const h = cx2.createRadialGradient(x, y, 0, x, y, 5 * u);
+      h.addColorStop(0, 'rgba(255,250,225,.95)'); h.addColorStop(1, 'rgba(255,214,120,0)');
+      cx2.fillStyle = h; cx2.beginPath(); cx2.arc(x, y, 5 * u, 0, TAU); cx2.fill();
+    }
+  });
+  for (const s of twk) {
+    const a = Math.pow(Math.max(0, Math.sin(t * s.f + s.ph)), 6);
+    if (a < .02) continue;
+    const L = s.r * 6 * a;
+    cx2.strokeStyle = `rgba(255,240,200,${a})`; cx2.lineWidth = Math.max(1, s.r * .45);
+    cx2.beginPath(); cx2.moveTo(s.x - L, s.y); cx2.lineTo(s.x + L, s.y); cx2.moveTo(s.x, s.y - L); cx2.lineTo(s.x, s.y + L); cx2.stroke();
+    sparkle(cx2, s.x, s.y, s.r * 3, a * .5, 44, 70, true, 1);
+  }
+  cx2.globalCompositeOperation = 'source-over';
+}
+
+window.render = render; window.DUR = DUR;
+window.pronto = Promise.resolve().then(() => render(0));
+if (!GRAVAR) {
+  let t0 = null;
+  (function loop(now) { if (t0 === null) t0 = now; render(((now - t0) / 1000) % DUR); requestAnimationFrame(loop); })(performance.now());
+}
+</script>
+</body>
+</html>

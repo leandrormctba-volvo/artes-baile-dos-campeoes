@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pórtico LED — Melhores do Ano 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #10161a; color: #e8dcc0; font: 15px/1.4 Arial, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+header { padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-bottom: 1px solid #2a3439; }
+header h1 { font-size: 16px; color: #f2b632; margin-right: 14px; }
+button { background: #1c2a30; color: #e8dcc0; border: 1px solid #3a4a50; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+button.on { background: #f2b632; color: #08303b; border-color: #f2b632; font-weight: bold; }
+main { flex: 1; display: grid; place-items: center; position: relative; }
+#tela { position: relative; background: #000; box-shadow: 0 0 0 2px #3a4a50, 0 20px 60px rgba(0,0,0,.6); transform-origin: center; }
+#tela iframe { position: absolute; border: 0; pointer-events: none; }
+.cota { position: absolute; color: #f2b632; font-size: 22px; white-space: nowrap; }
+.cota.m1 { right: -110px; top: 0; height: 256px; display: flex; align-items: center; border-left: 2px solid #f2b632; padding-left: 10px; }
+.cota.tam { left: 0; bottom: -40px; color: #8fa3aa; }
+footer { padding: 8px 18px; color: #8fa3aa; font-size: 13px; border-top: 1px solid #2a3439; }
+footer a { color: #f2b632; }
+</style>
+</head>
+<body>
+<header><h1>Pórtico LED · 1664×768</h1><span id="btns"></span></header>
+<main>
+  <div id="tela">
+    <iframe id="topo"></iframe>
+    <iframe id="colE"></iframe>
+    <iframe id="colD" style="transform: scaleX(-1)"></iframe>
+    <div class="cota m1">1 m</div>
+    <div class="cota tam">1664 × 768 px · pórtico de 3 m de altura (1 m = 256 px)</div>
+  </div>
+</main>
+<footer>Prévia ao vivo. Os vídeos prontos (MP4) ficam na pasta <a href="videos/">videos/</a>. Clique numa modalidade para ver a tela dela; “Todas em sequência” passa uma depois da outra.</footer>
+<script src="comum.js"></script>
+<script>
+// medidas do pórtico (podem ser trocadas no endereço: ?w=1664&h=768&topo=256&col=256)
+const PW = +Q.get('w') || 1664, PH = +Q.get('h') || 768, T = +Q.get('topo') || 256, C = +Q.get('col') || 256;
+const tela = $('tela');
+tela.style.width = PW + 'px'; tela.style.height = PH + 'px';
+const pos = (el, x, y, w, h) => Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+pos($('topo'), 0, 0, PW, T);
+pos($('colE'), 0, T, C, PH - T);
+pos($('colD'), PW - C, T, C, PH - T);
+document.querySelector('.cota.m1').style.height = T + 'px';
+const lat = `lateral.html?w=${C}&h=${PH - T}`;
+$('colE').src = lat; $('colD').src = lat;
+const abrir = (q, btn) => { $('topo').src = `topo.html?w=${PW}&h=${T}&${q}`; document.querySelectorAll('header button').forEach(b => b.classList.toggle('on', b === btn)); };
+const btns = $('btns');
+const add = (txt, q) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = () => abrir(q, b); btns.appendChild(b); return b; };
+const primeiro = add('Todas em sequência', 'seq');
+CENAS.forEach(c => add(c.nome || 'Abertura', 'cena=' + c.id));
+abrir('seq', primeiro);
+const fit = () => { const m = document.querySelector('main'); const s = Math.min((m.clientWidth - 260) / PW, (m.clientHeight - 90) / PH); tela.style.transform = `scale(${s})`; };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

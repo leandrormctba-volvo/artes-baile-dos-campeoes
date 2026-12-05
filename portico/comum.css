@@ -1,0 +1,51 @@
+/* Pórtico — estilos comuns (mesma identidade da vinheta de abertura) */
+@font-face { font-family: 'AV Texto'; font-weight: 551 1000; src: local('Volvo Novum 3.1 Bold'), local('VolvoNovum3-Bold'); }
+@font-face { font-family: 'Volvo Broad'; src: local('VolvoBroadSpread-Regular'), local('Volvo Broad Spread Regular'), local('Volvo Broad Spread'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+#stage { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; overflow: hidden; background: #000; }
+.layer { position: absolute; inset: 0; }
+#vig { background: radial-gradient(ellipse at center, transparent 50%, rgba(1,8,11,.6)); }
+#fade { background: #000; opacity: 0; }
+#lines line { stroke: rgba(255,226,160,.5); fill: none; }
+
+/* dourado das letras */
+.gold { background: linear-gradient(180deg, #fff6d6 0%, #f6d27a 30%, #f2b632 50%, #a8680f 58%, #e9b94f 78%, #fff1c1 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wbox { position: relative; }
+.g-word { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+  line-height: .92; letter-spacing: -.01em;
+  background: linear-gradient(180deg, #fff6d6 0%, #f6d27a 30%, #f2b632 50%, #a8680f 58%, #e9b94f 78%, #fff1c1 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 calc(var(--u) * 1.1) 0 rgba(60,34,4,.55)) drop-shadow(0 calc(var(--u) * 2.4) calc(var(--u) * 5) rgba(0,0,0,.55)); }
+/* brilho que passa por cima das letras */
+.g-word.shine { position: absolute; inset: 0; filter: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
+
+/* 2026 na fonte Volvo Broad */
+.y26 { font-family: 'Volvo Broad', 'Volvo Broad Spread', 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 400; line-height: 1; letter-spacing: .02em; display: flex;
+  filter: drop-shadow(0 calc(var(--u) * .8) 0 rgba(60,34,4,.55)) drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 4) rgba(0,0,0,.55)); }
+.y26 em { font-style: normal; display: inline-block; padding: 0 .01em;
+  background: linear-gradient(180deg, #fff6d6 0%, #f6d27a 30%, #f2b632 50%, #a8680f 58%, #e9b94f 78%, #fff1c1 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* linha dourada com losangos */
+.g-rule { display: flex; align-items: center; }
+.g-rule i { display: block; background: linear-gradient(90deg, transparent, #f2b632); }
+.g-rule i.r { background: linear-gradient(90deg, #f2b632, transparent); }
+.g-rule b { display: block; background: #f2b632; transform: rotate(45deg); box-shadow: 0 0 calc(var(--u) * 1.2) rgba(255,214,110,.8); }
+
+/* estrela facetada e seus efeitos */
+.g-star { position: absolute; display: grid; place-items: center; }
+.g-star .star-svg { position: relative; filter: drop-shadow(0 0 calc(var(--u) * 3) rgba(255,214,110,.85)) drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 3) rgba(0,0,0,.5)); }
+.g-glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,140,.55), rgba(242,182,50,.14) 35%, transparent 62%); }
+.g-flare { position: absolute; left: 50%; top: 50%; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(ellipse, rgba(255,250,225,.95), rgba(255,214,120,.35) 35%, transparent 70%); }
+.g-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 3px solid rgba(255,230,160,.9); opacity: 0;
+  box-shadow: 0 0 calc(var(--u) * 3) rgba(255,214,110,.6), inset 0 0 calc(var(--u) * 3) rgba(255,214,110,.4); }
+/* raios de luz girando atrás da estrela */
+.rays { position: absolute; left: 50%; top: 50%; border-radius: 50%; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgba(255,222,150,.20) 0deg 3.5deg, transparent 3.5deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 6%, rgba(0,0,0,.55) 28%, transparent 64%);
+          mask: radial-gradient(circle, #000 6%, rgba(0,0,0,.55) 28%, transparent 64%); }

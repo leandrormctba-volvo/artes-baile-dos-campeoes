@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pórtico — Topo (Melhores do Ano 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comum.css">
+<style>
+/* fundo da capa (igual à vinheta) */
+#bgfx { background:
+    radial-gradient(30% 90% at 50% 50%, rgba(242,182,50,.16), transparent 70%),
+    radial-gradient(55% 120% at 50% 50%, rgba(26,100,116,.85), transparent 75%),
+    linear-gradient(170deg, #0e4351 0%, #08303b 45%, #031419 100%); }
+#sweep { mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(100deg, transparent 44%, rgba(255,236,190,.10) 48%, rgba(255,246,220,.22) 50%, rgba(255,236,190,.10) 52%, transparent 56%) no-repeat;
+  background-size: 260% 100%; }
+#flash { opacity: 0; mix-blend-mode: screen; }
+/* bordas douradas finas em cima e embaixo (moldura do pórtico) */
+.borda { position: absolute; left: 0; right: 0; height: calc(var(--u) * .5); opacity: .85;
+  background: linear-gradient(90deg, transparent, #a8680f 8%, #f6d27a 30%, #fff1c1 50%, #f6d27a 70%, #a8680f 92%, transparent); }
+.borda.cima { top: calc(var(--u) * 2.2); } .borda.baixo { bottom: calc(var(--u) * 2.2); }
+.borda i { position: absolute; top: 50%; width: calc(var(--u) * 30); height: calc(var(--u) * 1.6); margin-top: calc(var(--u) * -.8); border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(ellipse, rgba(255,255,240,1), rgba(255,220,140,.4) 40%, transparent 70%); }
+
+/* estrelas nas pontas */
+.g-star { width: calc(var(--u) * 72); height: calc(var(--u) * 72); top: 50%; margin: calc(var(--u) * -36) 0 0 calc(var(--u) * -36); }
+.g-star .star-svg { width: calc(var(--u) * 64); height: calc(var(--u) * 64); }
+.g-star .g-glow { inset: calc(var(--u) * -34); }
+.g-star .g-flare { width: calc(var(--u) * 120); height: calc(var(--u) * 1.4); margin: calc(var(--u) * -.7) 0 0 calc(var(--u) * -60); }
+.g-star .g-ring { width: calc(var(--u) * 58); height: calc(var(--u) * 58); margin: calc(var(--u) * -29); }
+.g-star .rays { width: calc(var(--u) * 260); height: calc(var(--u) * 260); margin: calc(var(--u) * -130); }
+
+/* bloco central */
+#center { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; }
+.ab, .md { display: flex; flex-direction: column; align-items: center; }
+.ab .words { display: flex; gap: calc(var(--u) * 8); }
+.ab .g-word { font-size: calc(var(--u) * 34); }
+.ab .g-rule { gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 2.5); }
+.ab .g-rule i { width: calc(var(--u) * 40); height: calc(var(--u) * .45); }
+.ab .g-rule b { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); }
+.ab .y26 { font-size: calc(var(--u) * 23); }
+
+.md .lab { gap: calc(var(--u) * 2.4); }
+.md .lab i { width: calc(var(--u) * 26); height: calc(var(--u) * .4); }
+.md .lab b { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); }
+.md .lab-t { font-family: 'AV Texto', 'Inter', Arial, sans-serif; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+  font-size: calc(var(--u) * 8.5); letter-spacing: .2em; line-height: 1; margin-right: -.05em;
+  filter: drop-shadow(0 calc(var(--u) * .5) 0 rgba(60,34,4,.55)); }
+.md .lab .y26 { font-size: calc(var(--u) * 9.5); }
+.md .mrow { display: flex; align-items: center; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 3.5); }
+.md .g-word { font-size: calc(var(--u) * 33); }
+.medal { position: relative; flex: none; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; display: grid; place-items: center; }
+.medal .m-face { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #1d6c7c, #08303b 68%, #04202a);
+  box-shadow: 0 0 0 calc(var(--u) * .7) #f2b632, 0 0 0 calc(var(--u) * 1.4) rgba(255,230,160,.35), 0 0 calc(var(--u) * 7) rgba(255,214,110,.55), inset 0 0 calc(var(--u) * 5) rgba(0,0,0,.6); }
+.medal svg { position: relative; width: calc(var(--u) * 26); height: calc(var(--u) * 26); filter: drop-shadow(0 0 calc(var(--u) * 1.4) rgba(255,214,110,.75)); }
+.medal .m-glow { position: absolute; inset: calc(var(--u) * -14); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,226,140,.45), rgba(242,182,50,.1) 40%, transparent 65%); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="bgfx"></div>
+  <svg class="layer" id="lines"></svg>
+  <div class="layer" id="vig"></div>
+  <div class="layer" id="sweep"></div>
+  <canvas class="layer" id="fx"></canvas>
+  <div class="borda cima"><i></i></div><div class="borda baixo"><i></i></div>
+  <div class="g-star" id="sl"><div class="rays"></div><div class="g-glow"></div><div class="g-ring"></div><div class="g-flare"></div></div>
+  <div class="g-star" id="sr"><div class="rays"></div><div class="g-glow"></div><div class="g-ring"></div><div class="g-flare"></div></div>
+  <div id="center"></div>
+  <canvas class="layer" id="fx2"></canvas>
+  <div class="layer" id="flash"></div>
+  <div class="layer" id="fade"></div>
+</div>
+
+<script src="comum.js"></script>
+<script>
+/* =========================================================
+   TOPO DO PÓRTICO — faixa de 1 m de altura.
+   Abre o navegador em:  topo.html               (abertura)
+                         topo.html?cena=xadrez   (uma modalidade)
+                         topo.html?seq           (passa todas, uma depois da outra)
+   Tamanho em pixels:    ?w=1664&h=256  (padrão: faixa de 1 m num pórtico de 1664x768 / 3 m)
+   Tudo é desenhado a partir do tempo t (segundos) → dá para gravar quadro a quadro.
+   ========================================================= */
+const W = +Q.get('w') || 1664, H = +Q.get('h') || 256, u = H / 100, DUR = 10;
+const stage = montarPalco(W, H);
+stage.style.setProperty('--u', u + 'px');
+for (const c of [$('fx'), $('fx2')]) { c.width = W; c.height = H; }
+const cx = $('fx').getContext('2d'), cx2 = $('fx2').getContext('2d');
+
+// posição das estrelas (pontas da faixa)
+const SX = Math.max(W * .085, 46 * u);
+const SC = [[SX, H / 2], [W - SX, H / 2]];
+$('sl').style.left = SX + 'px'; $('sr').style.left = (W - SX) + 'px';
+for (const [id, p] of [['sl', 'a'], ['sr', 'b']]) $(id).insertAdjacentHTML('beforeend', starSVG(p));
+$('flash').style.background = SC.map(([x, y]) => `radial-gradient(circle at ${x}px ${y}px, rgba(255,246,214,.9), rgba(255,214,120,.25) ${18 * u}px, transparent ${50 * u}px)`).join(',');
+
+// linhas douradas diagonais (frações da largura/altura)
+const LINES = [[-.02, .1, .26, 1.1], [.12, -.1, .40, 1.1], [1.02, .1, .74, 1.1], [.88, -.1, .60, 1.1], [.30, -.1, .08, 1.1], [.70, -.1, .92, 1.1]];
+const svgL = $('lines');
+svgL.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svgL.innerHTML = LINES.map(l => `<line x1="${l[0] * W}" y1="${l[1] * H}" x2="${l[2] * W}" y2="${l[3] * H}" stroke-width="${(.28 * u).toFixed(2)}"/>`).join('');
+const lineEls = [...svgL.children].map(el => { const n = el.getTotalLength(); el.style.strokeDasharray = n; return [el, n]; });
+
+// brilhos caindo + explosão das estrelas (semente fixa → o vídeo sai sempre igual)
+const rnd = rng(7), k = H / 1080;
+const glit = Array.from({ length: Math.round(W * H / (1920 * 1080) * 420) }, () => {
+  const big = rnd() < .12;
+  return { x: rnd() * W, y: rnd() * (H + 120), r: (big ? 3 + rnd() * 5 : .7 + Math.pow(rnd(), 2.2) * 2.8) * Math.max(1, k * 1.2), big,
+    vy: ((big ? .25 : .35) + rnd() * (big ? .5 : 1.25)) * 60 * Math.max(.7, k), sw: .4 + rnd() * 1.2, sf: .3 + rnd() * 1.2, ph: rnd() * 6.28,
+    tw: 1.5 + rnd() * 4, hue: 38 + rnd() * 12, lit: 58 + rnd() * 25 };
+});
+const burst = Array.from({ length: 120 }, () => {
+  const a = rnd() * TAU, v = (250 + Math.pow(rnd(), .6) * 900) * Math.max(.8, k * 1.3);
+  return { vx: Math.cos(a) * v, vy: Math.sin(a) * v * .55, r: (.9 + rnd() * 2.8) * Math.max(1, k * 1.2), life: .9 + rnd() * 1.4, hue: 38 + rnd() * 14, lit: 60 + rnd() * 30 };
+});
+
+const TB = 1.7; // momento em que as estrelas "chegam"
+const q = (el, s) => el.querySelector(s);
+const stars = ['sl', 'sr'].map((id, i) => { const el = $(id); return { el, side: i ? 1 : -1, svg: q(el, '.star-svg'), glow: q(el, '.g-glow'), flare: q(el, '.g-flare'),
+  ring: q(el, '.g-ring'), rays: q(el, '.rays'), shine: q(el, '.star-shine') }; });
+const bordas = [...document.querySelectorAll('.borda i')];
+let cena = null, E = {}, escala = 1;
+
+const wordHTML = (txt, id) => `<div class="wbox" id="${id}"><div class="g-word">${txt}</div><div class="g-word shine">${txt}</div></div>`;
+function setCena(id) {
+  cena = CENAS.find(c => c.id === id) || CENAS[0];
+  const c = $('center');
+  if (cena.id === 'abertura') {
+    c.innerHTML = `<div class="ab"><div class="words">${wordHTML('Melhores', 'w1')}${wordHTML('do ano', 'w2')}</div>
+      <div class="g-rule" id="rule"><i class="l"></i><b></b><span class="y26"><em>2</em><em>0</em><em>2</em><em>6</em></span><b></b><i class="r"></i></div></div>`;
+  } else {
+    c.innerHTML = `<div class="md"><div class="g-rule lab" id="lab"><i class="l"></i><b></b><span class="lab-t gold">Melhores do ano</span><span class="y26"><em>2026</em></span><b></b><i class="r"></i></div>
+      <div class="mrow"><div class="medal" id="medal"><div class="m-glow"></div><div class="m-face"></div>${iconSVG(cena.ic)}</div>${wordHTML(cena.nome, 'nm')}</div></div>`;
+  }
+  E = { words: [...c.querySelectorAll('.wbox')], shines: [...c.querySelectorAll('.g-word.shine')], rule: $('rule') || $('lab'),
+    li: q(c, '.g-rule i.l'), ri: q(c, '.g-rule i.r'), bs: [...c.querySelectorAll('.g-rule b')], digits: [...c.querySelectorAll('#rule em')],
+    medal: $('medal'), labt: [...c.querySelectorAll('#lab span')] };
+  // encolhe o bloco central se não couber entre as estrelas
+  c.style.transform = 'translate(-50%, -50%)';
+  const livre = W - 2 * (SX + 37 * u);
+  escala = Math.min(1, livre / c.offsetWidth, (H * .9) / c.offsetHeight);
+  c.style.transform = `translate(-50%, -50%) scale(${escala.toFixed(4)})`;
+}
+
+function word(el, t, t0) {
+  const p = seg(t, t0, t0 + 1.1), e = eo3(p), main = el.children[0];
+  el.style.opacity = cl(p * 2.2);
+  el.style.transform = `translateY(${(1 - e) * 5 * u}px) scale(${1.18 - .18 * e})`;
+  main.style.letterSpacing = el.children[1].style.letterSpacing = `${(.18 * (1 - e) - .01).toFixed(4)}em`;
+  el.style.filter = `blur(${((1 - e) * 1.6 * u).toFixed(2)}px)`;
+}
+
+function render(t) {
+  // entra do preto e volta ao preto no fim (o vídeo pode ficar em loop)
+  $('fade').style.opacity = Math.max(1 - eio(seg(t, 0, .8)), eio(seg(t, DUR - .7, DUR)));
+  $('bgfx').style.transform = `scale(${1.08 - .08 * eo3(seg(t, 0, 4))})`;
+  lineEls.forEach(([el, n], i) => { const p = eio(seg(t, .2 + i * .12, 1.6 + i * .12)); el.style.strokeDashoffset = n * (1 - p); });
+
+  // bordas de cima e de baixo + luz correndo por elas
+  bordas.forEach((b, i) => { const p = frac(t / 5 + i * .5); b.style.left = `${(-.1 + 1.2 * (i ? 1 - p : p)) * W - 15 * u}px`; b.style.opacity = cl(seg(t, .6, 1.4)); });
+
+  // estrelas: entram girando, chegam com um clarão e ficam flutuando com raios de luz atrás
+  const ps = seg(t, .5, TB), es = eback(ps), after = cl((t - TB) / .8);
+  const hit = t >= TB ? Math.exp(-(t - TB) * 2.2) : 0;
+  stars.forEach((s, i) => {
+    const fl = Math.sin(((t - TB) / 5) * TAU + i * Math.PI);
+    s.el.style.opacity = cl(ps * 4);
+    s.svg.style.transform = `translateY(${(-1 * u - 1 * u * fl) * after}px) rotate(${(540 * s.side * (1 - eo3(ps)) + 4 * fl * after).toFixed(2)}deg) scale(${es.toFixed(4)})`;
+    s.glow.style.opacity = cl(seg(t, 1, TB) * .9 + hit * .6 + .08 * Math.sin(t * 2.4 + i), 0, 1.4);
+    s.glow.style.transform = `scale(${.6 + .4 * eo3(seg(t, 1, TB)) + hit * .35})`;
+    s.flare.style.opacity = cl(seg(t, 1.3, TB)) * (1 + hit * .5) * (.8 + .2 * Math.sin(t * 3 + i * 2));
+    s.flare.style.transform = `scaleX(${(eo3(seg(t, 1.3, TB + .3)) * (1 + hit * .9)).toFixed(3)}) scaleY(${1 + hit * 1.5})`;
+    const pr = seg(t, TB, TB + 1.2);
+    s.ring.style.opacity = t >= TB ? (1 - pr) * .9 : 0;
+    s.ring.style.transform = `scale(${.6 + eo3(pr) * 5})`;
+    s.rays.style.opacity = cl(seg(t, TB - .3, TB + 1)) * (.85 + .15 * Math.sin(t * 1.7 + i));
+    s.rays.style.transform = `rotate(${(t * 9 * s.side).toFixed(2)}deg) scale(${.7 + .3 * eo3(seg(t, TB - .3, TB + 1.2))})`;
+    const sh = t < 5 ? seg(t, TB + .1, TB + 1.1) : seg(t, 7.2 + i * .25, 8.2 + i * .25);
+    s.shine.setAttribute('x', -200 + eio(sh) * 1000);
+  });
+  $('flash').style.opacity = hit * .7;
+
+  // texto do meio
+  if (cena.id === 'abertura') {
+    word(E.words[0], t, 2.0); word(E.words[1], t, 2.45);
+    const pl = eo3(seg(t, 3.0, 4.0));
+    E.rule.style.opacity = cl(seg(t, 3.0, 3.2));
+    E.li.style.transform = `scaleX(${pl})`; E.li.style.transformOrigin = '100% 50%';
+    E.ri.style.transform = `scaleX(${pl})`; E.ri.style.transformOrigin = '0 50%';
+    E.bs.forEach(b => { const p = eback(seg(t, 3.05, 3.65)); b.style.transform = `rotate(${45 + 180 * (1 - p)}deg) scale(${p})`; });
+    E.digits.forEach((d, i) => { const p = eo3(seg(t, 3.25 + i * .12, 3.95 + i * .12)); d.style.opacity = p; d.style.transform = `translateY(${(1 - p) * 4 * u}px)`; d.style.filter = `blur(${(1 - p) * u}px)`; });
+  } else {
+    const pl = eo3(seg(t, 1.9, 2.9));
+    E.rule.style.opacity = cl(seg(t, 1.9, 2.2));
+    E.li.style.transform = `scaleX(${pl})`; E.li.style.transformOrigin = '100% 50%';
+    E.ri.style.transform = `scaleX(${pl})`; E.ri.style.transformOrigin = '0 50%';
+    E.bs.forEach(b => { const p = eback(seg(t, 1.95, 2.55)); b.style.transform = `rotate(${45 + 180 * (1 - p)}deg) scale(${p})`; });
+    E.labt.forEach((s, i) => { const p = eo3(seg(t, 2.1 + i * .2, 2.8 + i * .2)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * -2 * u}px)`; });
+    const pm = seg(t, 2.25, 2.95), em = eback(pm);
+    E.medal.style.opacity = cl(pm * 3);
+    E.medal.style.transform = `rotate(${(-120 * (1 - eo3(pm))).toFixed(2)}deg) scale(${(em * (1 + .025 * Math.sin((t - 3) * 2.2) * cl(t - 3))).toFixed(4)})`;
+    word(E.words[0], t, 2.55);
+  }
+  // brilho atravessando as letras (duas vezes)
+  E.shines.forEach((s, i) => {
+    const t0 = t < 7 ? 4.6 : 7.7, p = eio(seg(t, t0 + i * .2, t0 + 1.3 + i * .2));
+    s.style.backgroundPosition = `${(100 - 100 * p).toFixed(2)}% 0`; s.style.opacity = p > 0 && p < 1 ? 1 : 0;
+  });
+  // faixa de luz que varre a tela
+  const sw = t < 6 ? seg(t, 3.6, 5.4) : seg(t, 6.8, 8.6);
+  $('sweep').style.opacity = sw > 0 && sw < 1 ? 1 : 0;
+  $('sweep').style.backgroundPosition = `${(100 - 100 * eio(sw)).toFixed(2)}% 0`;
+
+  // brilhos caindo (atrás do texto)
+  cx.clearRect(0, 0, W, H);
+  cx.globalCompositeOperation = 'lighter';
+  const ga = eio(seg(t, .3, 2));
+  for (const p of glit) {
+    const y = ((p.y + p.vy * t) % (H + 120)) - 60;
+    const x = p.x + Math.sin(t * p.sf + p.ph) * p.sw * 12;
+    const tw = .45 + .55 * Math.max(0, Math.sin(t * p.tw + p.ph));
+    sparkle(cx, x, y, p.r, (p.big ? .28 : .9) * tw * ga, p.hue, p.lit, p.big, tw);
+  }
+  cx.globalCompositeOperation = 'source-over';
+
+  // explosão de brilhos quando as estrelas chegam (na frente)
+  cx2.clearRect(0, 0, W, H);
+  const tb = t - TB;
+  if (tb > 0) {
+    cx2.globalCompositeOperation = 'lighter';
+    for (const [sx, sy] of SC) for (const b of burst) {
+      if (tb > b.life) continue;
+      const kk = 1 - Math.exp(-tb * 3.2);
+      const x = sx + b.vx * kk / 3.2, y = sy + b.vy * kk / 3.2 + 40 * k * tb * tb;
+      const a = Math.pow(1 - tb / b.life, 1.5);
+      sparkle(cx2, x, y, b.r * (1 + .5 * (1 - a)), a, b.hue, b.lit, false, b.r > 2.2 ? 1 : 0);
+    }
+    cx2.globalCompositeOperation = 'source-over';
+  }
+}
+
+window.render = render; window.DUR = DUR;
+window.pronto = document.fonts.ready.then(() => { setCena(Q.get('cena') || 'abertura'); render(0); });
+
+// no navegador: toca em loop. ?seq passa todas as telas. Com ?gravar, quem controla o tempo é o script.
+if (!GRAVAR) window.pronto.then(() => {
+  const seq = Q.has('seq');
+  let t0 = null, idx = 0;
+  addEventListener('click', () => { t0 = null; });
+  (function loop(now) {
+    if (t0 === null) t0 = now;
+    let t = (now - t0) / 1000;
+    if (t >= DUR) { t0 = now; t = 0; if (seq) { idx = (idx + 1) % CENAS.length; setCena(CENAS[idx].id); } }
+    render(t);
+    requestAnimationFrame(loop);
+  })(performance.now());
+  window.irPara = id => { idx = Math.max(0, CENAS.findIndex(c => c.id === id)); setCena(CENAS[idx].id); t0 = null; };
+});
+</script>
+</body>
+</html>
